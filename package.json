@@ -1,0 +1,18 @@
+{
+  "name": "shisherman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shisherman seafood restaurant website",
+  "scripts": {
+    "prebake": "node scripts/prebake.mjs",
+    "verify": "node scripts/verify-crawlable.js",
+    "verify:scrub": "node scripts/verify-no-template-data.js",
+    "test": "node scripts/test/safe-read.test.cjs && node Researcher/scripts/test/io.test.mjs && node Researcher/scripts/test/dropin.test.mjs && node Researcher/scripts/test/merge.test.mjs && node Researcher/scripts/test/scrub-gate.test.mjs && node Researcher/scripts/test/apply-only-gallery.test.mjs && node Researcher/scripts/test/apply.test.mjs",
+    "test:apply": "node Researcher/scripts/test/apply.test.mjs",
+    "build": "node scripts/prebake.mjs && node scripts/verify-crawlable.js --file index.html && node scripts/verify-no-template-data.js",
+    "research": "node Researcher/scripts/run-research.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

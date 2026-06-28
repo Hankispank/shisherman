@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">Shisherman — Fresh Seafood Restaurant</title>
+  <meta name="description" data-i18n="meta.description" content="Shisherman — daily catch seafood by the river. Menu, reservations &amp; online ordering." />
+
+  <!-- Open Graph (helps when tourists share the link).
+       og:title / og:description / og:url / og:image and the twitter:* equivalents
+       are baked from meta.title / meta.description + SEO_CONFIG at build/serve time
+       (see netlify/edge-functions/lib/bake-core.mjs). Only the static parts live here. -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>" />
+  <!-- Server-baked SEO head (canonical, og:url, og:image, JSON-LD) is injected here at build/serve time. -->
+  <!--SEO_HEAD_START--><link rel="canonical" href="https://shisherman.netlify.app/"><meta property="og:url" content="https://shisherman.netlify.app/"><meta property="og:title" content="Shisherman — Fresh Seafood Restaurant"><meta property="og:description" content="Shisherman — daily catch seafood by the river. Menu, reservations &amp; online ordering."><meta name="twitter:title" content="Shisherman — Fresh Seafood Restaurant"><meta name="twitter:description" content="Shisherman — daily catch seafood by the river. Menu, reservations &amp; online ordering."><script type="application/ld+json" id="seo-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Restaurant","@id":"https://shisherman.netlify.app/#restaurant","name":"Shisherman","description":"Shisherman — daily catch seafood by the river. Menu, reservations & online ordering.","url":"https://shisherman.netlify.app/","servesCuisine":["Seafood","Vietnamese"],"acceptsReservations":true,"hasMenu":"https://shisherman.netlify.app/#menu","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"45 Nguyễn Cơ Thạch, Thủ Đức, Ho Chi Minh City, Vietnam"},"telephone":"+84 901 234 567","email":"orders@shisherman.vn","geo":{"@type":"GeoCoordinates","latitude":10.7769,"longitude":106.7297},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"23:00"}],"paymentAccepted":"Cash, Credit Card","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"3","bestRating":"5"},"review":[{"@type":"Review","author":{"@type":"Person","name":"Marc"},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"The grilled squid was incredible — fresh catch of the day and perfectly charred. Best seafood dinner in the city."},{"@type":"Review","author":{"@type":"Person","name":"Lin"},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Lively waterfront vibe and generous portions. Online ordering made pickup effortless."},{"@type":"Review","author":{"@type":"Person","name":"Anna"},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Staff helped us pick shellfish we hadn't tried before. Everything tasted ocean-fresh."}]},{"@type":"Menu","@id":"https://shisherman.netlify.app/#menu","hasMenuSection":[{"@type":"MenuSection","name":"Popular","hasMenuItem":[{"@type":"MenuItem","name":"Bánh Mì (Saigon Baguette)","description":"Crispy baguette with pork, pâté, pickles, chili and coriander.","offers":{"@type":"Offer","price":"35000","priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Starters","hasMenuItem":[{"@type":"MenuItem","name":"Gỏi Cuốn (Fresh Spring Rolls)","description":"Rice paper rolls with shrimp, herbs and peanut dipping sauce.","offers":{"@type":"Offer","price":"45000","priceCurrency":"VND"},"suitableForDiet":"https://schema.org/VegetarianDiet"},{"@type":"MenuItem","name":"Chả Giò (Crispy Spring Rolls)","description":"Golden fried rolls with pork and glass noodles.","offers":{"@type":"Offer","price":"50000","priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Phở & Noodles","hasMenuItem":[{"@type":"MenuItem","name":"Phở Bò (Beef Noodle Soup)","description":"Slow-simmered beef broth, rice noodles, herbs and tender brisket.","offers":{"@type":"Offer","price":"65000","priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bún Chả (Hanoi Grilled Pork)","description":"Grilled pork patties, rice vermicelli and dipping broth.","offers":{"@type":"Offer","price":"68000","priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Mains","hasMenuItem":[{"@type":"MenuItem","name":"Cơm Tấm (Grilled Pork Rice)","description":"Broken rice with lemongrass grilled pork chop and fried egg.","offers":{"@type":"Offer","price":"70000","priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cá Kho Tộ (Caramelized Fish)","description":"Catfish braised in clay pot with caramel and pepper.","offers":{"@type":"Offer","price":"95000","priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Vegetarian","hasMenuItem":[{"@type":"MenuItem","name":"Rau Muống Xào Tỏi","description":"Water spinach stir-fried with garlic.","offers":{"@type":"Offer","price":"55000","priceCurrency":"VND"},"suitableForDiet":"https://schema.org/VegetarianDiet"},{"@type":"MenuItem","name":"Đậu Hũ Sốt Cà (Tofu in Tomato)","description":"Soft tofu simmered in fresh tomato sauce.","offers":{"@type":"Offer","price":"60000","priceCurrency":"VND"},"suitableForDiet":"https://schema.org/VegetarianDiet"}]},{"@type":"MenuSection","name":"Drinks","hasMenuItem":[{"@type":"MenuItem","name":"Cà Phê Sữa Đá (Iced Coffee)","description":"Strong Vietnamese coffee with sweet condensed milk.","offers":{"@type":"Offer","price":"30000","priceCurrency":"VND"}},{"@type":"MenuItem","name":"Trà Đá (Iced Tea)","description":"Refreshing house iced tea.","offers":{"@type":"Offer","price":"15000","priceCurrency":"VND"},"suitableForDiet":"https://schema.org/VegetarianDiet"},{"@type":"MenuItem","name":"Sinh Tố Xoài (Mango Smoothie)","description":"Fresh mango blended with ice.","offers":{"@type":"Offer","price":"40000","priceCurrency":"VND"},"suitableForDiet":"https://schema.org/VegetarianDiet"}]}]},{"@type":"WebSite","@id":"https://shisherman.netlify.app/#website","url":"https://shisherman.netlify.app/","name":"Shisherman"},{"@type":"FAQPage","@id":"https://shisherman.netlify.app/#faq","mainEntity":[{"@type":"Question","name":"Do you have vegetarian and vegan options?","acceptedAnswer":{"@type":"Answer","text":"Yes. We have a dedicated vegetarian section with dishes like tofu in tomato sauce and garlic water spinach, and many dishes can be prepared vegan on request."}},{"@type":"Question","name":"Do you take reservations?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can book a table for free in seconds using the form on this page. We confirm by WhatsApp within a few minutes."}},{"@type":"Question","name":"What are your opening hours?","acceptedAnswer":{"@type":"Answer","text":"We are open daily from 11:00 to 23:00, including weekends and most holidays."}},{"@type":"Question","name":"What is the price range?","acceptedAnswer":{"@type":"Answer","text":"Most main dishes are between 35,000₫ and 95,000₫ — affordable, with generous portions. Cash and major cards are accepted."}},{"@type":"Question","name":"Do you offer takeaway or pickup?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can order online from our menu for pickup, and we'll have it freshly prepared when you arrive."}},{"@type":"Question","name":"Do you have English-speaking staff and where are you located?","acceptedAnswer":{"@type":"Answer","text":"Yes, our staff speak English. You'll find us at 45 Nguyễn Cơ Thạch in Thủ Đức, Ho Chi Minh City, a short walk from the Saigon River promenade."}}]}]}</script><!--SEO_HEAD_END-->
+</head>
+
+<body>
+  <!-- ===== BLOCK: NAV | START ===== -->
+  <!-- EDIT: logo text + link labels (i18n values). LOCK: structure, IDs, classes, data-i18n attributes, language/cart logic. -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo">
+        <span class="nav__logo-mark" data-fact="logo">🐟</span>
+        <span class="nav__logo-text" data-fact="name">Shisherman</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+        <a href="#reserve" class="btn btn--ghost btn--sm" data-i18n="nav.reserve">Book a table</a>
+      </nav>
+
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang__btn is-active" data-lang="en" type="button">EN</button>
+          <button class="lang__btn" data-lang="vi" type="button">VI</button>
+        </div>
+
+        <button class="cart-toggle" id="cartToggle" type="button" aria-label="Open cart">
+          🛒 <span class="cart-toggle__count" id="cartCount">0</span>
+        </button>
+
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ===== BLOCK: NAV | END ===== -->
+
+  <main>
+    <!-- ===== BLOCK: HERO | START ===== -->
+    <!-- EDIT: eyebrow/title/subtitle/CTA/badge text (i18n values) + hero background (theme). LOCK: structure, IDs, anchors, data-i18n attributes. -->
+    <section class="hero" id="home">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Riverside · Since 2012</p>
+        <h1 class="hero__title" data-i18n="hero.title">Ocean-fresh seafood, straight from the boat</h1>
+        <p class="hero__subtitle" data-i18n="hero.subtitle">Daily catch, charcoal grills, and a relaxed waterfront welcome for locals and travelers.</p>
+        <div class="hero__cta">
+          <a href="#menu" class="btn btn--primary" data-i18n="hero.viewMenu">View menu</a>
+          <a href="#reserve" class="btn btn--outline" data-i18n="hero.book">Book a table</a>
+        </div>
+        <ul class="hero__badges">
+          <li>⭐ 4.9 <span data-i18n="hero.badgeReviews">(1,200+ reviews)</span></li>
+          <li>🌿 <span data-i18n="hero.badgeVeg">Vegetarian options</span></li>
+          <li>🕒 <span data-i18n="hero.badgeOpen">Open daily 11:00–23:00</span></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== BLOCK: HERO | END ===== -->
+
+    <!-- ===== BLOCK: HIGHLIGHTS | START ===== -->
+    <!-- EDIT: icon emoji + text (i18n values). LOCK: structure, classes, data-i18n attributes. -->
+    <section class="highlights container" aria-labelledby="highlightsTitle">
+      <h2 id="highlightsTitle" class="sr-only" data-i18n="highlights.title">Why guests love us</h2>
+      <div class="highlight">
+        <span class="highlight__icon">🍜</span>
+        <h3 data-i18n="highlight.fresh.title">Fresh every day</h3>
+        <p data-i18n="highlight.fresh.text">We buy from local fishermen each morning — crab, prawns, squid and seasonal shellfish.</p>
+      </div>
+      <div class="highlight">
+        <span class="highlight__icon">📜</span>
+        <h3 data-i18n="highlight.recipes.title">Coastal recipes</h3>
+        <p data-i18n="highlight.recipes.text">Grilled, steamed and wok-tossed dishes inspired by Vietnam's fishing villages.</p>
+      </div>
+      <div class="highlight">
+        <span class="highlight__icon">🌏</span>
+        <h3 data-i18n="highlight.friendly.title">Traveler-friendly</h3>
+        <p data-i18n="highlight.friendly.text">English-speaking staff, allergy info, and easy online ordering.</p>
+      </div>
+    </section>
+    <!-- ===== BLOCK: HIGHLIGHTS | END ===== -->
+
+    <!-- ===== BLOCK: ABOUT | START ===== -->
+    <!-- EDIT: story text (i18n values: about.*). LOCK: structure, IDs, data-i18n attributes. -->
+    <section class="about section" id="about">
+      <div class="container about__inner">
+        <div class="about__media" aria-hidden="true"></div>
+        <div class="about__text">
+          <p class="section__eyebrow" data-i18n="about.eyebrow">Our story</p>
+          <h2 class="section__title" data-i18n="about.title">From our family to your table</h2>
+          <p data-i18n="about.p1">Shisherman started in 2012 when Uncle Minh brought his fishing boat upriver and opened a tiny grill shack. Today it's a lively seafood house — but we still serve whatever came off the boat that morning.</p>
+          <p data-i18n="about.p2">Pull up a chair, crack open a crab, and watch the boats go by. That's the Shisherman way.</p>
+          <a href="#reserve" class="btn btn--primary" data-i18n="about.cta">Reserve a table</a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: ABOUT | END ===== -->
+
+    <!-- ===== BLOCK: MENU | START ===== -->
+    <!-- EDIT: dishes & categories in js/data.js + heading text (i18n values). LOCK: structure, IDs (#menuTabs, #menuGrid), render & add-to-cart logic. -->
+    <section class="menu section" id="menu">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__eyebrow" data-i18n="menu.eyebrow">Our kitchen</p>
+          <h2 class="section__title" data-i18n="menu.title">Menu</h2>
+          <p class="section__lead" data-i18n="menu.lead">Tap a dish to have us already prepare your order. Prices include tax.</p>
+        </header>
+
+        <div class="menu__tabs" id="menuTabs" role="tablist"><!--TABS_START--><button class="menu__tab is-active" type="button" role="tab" data-cat="popular">Popular</button><button class="menu__tab" type="button" role="tab" data-cat="starters">Starters</button><button class="menu__tab" type="button" role="tab" data-cat="pho">Phở & Noodles</button><button class="menu__tab" type="button" role="tab" data-cat="mains">Mains</button><button class="menu__tab" type="button" role="tab" data-cat="veg">Vegetarian</button><button class="menu__tab" type="button" role="tab" data-cat="drinks">Drinks</button><!--TABS_END--></div>
+        <div class="menu__grid" id="menuGrid"><!--MENU_START--><article class="dish" data-id="pho-bo"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Phở Bò (Beef Noodle Soup)</h3><span class="dish__price">65,000 ₫</span></div><p class="dish__desc">Slow-simmered beef broth, rice noodles, herbs and tender brisket.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--popular">Popular</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="banh-mi"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Bánh Mì (Saigon Baguette)</h3><span class="dish__price">35,000 ₫</span></div><p class="dish__desc">Crispy baguette with pork, pâté, pickles, chili and coriander.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--popular">Popular</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="goi-cuon"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Gỏi Cuốn (Fresh Spring Rolls)</h3><span class="dish__price">45,000 ₫</span></div><p class="dish__desc">Rice paper rolls with shrimp, herbs and peanut dipping sauce.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--veg">Vegetarian</span><span class="tag tag--popular">Popular</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="cha-gio"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Chả Giò (Crispy Spring Rolls)</h3><span class="dish__price">50,000 ₫</span></div><p class="dish__desc">Golden fried rolls with pork and glass noodles.</p><div class="dish__foot"><div class="dish__tags"></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="com-tam"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Cơm Tấm (Grilled Pork Rice)</h3><span class="dish__price">70,000 ₫</span></div><p class="dish__desc">Broken rice with lemongrass grilled pork chop and fried egg.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--popular">Popular</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="bun-cha"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Bún Chả (Hanoi Grilled Pork)</h3><span class="dish__price">68,000 ₫</span></div><p class="dish__desc">Grilled pork patties, rice vermicelli and dipping broth.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--spicy">Spicy</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="ca-kho"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Cá Kho Tộ (Caramelized Fish)</h3><span class="dish__price">95,000 ₫</span></div><p class="dish__desc">Catfish braised in clay pot with caramel and pepper.</p><div class="dish__foot"><div class="dish__tags"></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="rau-xao"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Rau Muống Xào Tỏi</h3><span class="dish__price">55,000 ₫</span></div><p class="dish__desc">Water spinach stir-fried with garlic.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--veg">Vegetarian</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="dau-hu"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Đậu Hũ Sốt Cà (Tofu in Tomato)</h3><span class="dish__price">60,000 ₫</span></div><p class="dish__desc">Soft tofu simmered in fresh tomato sauce.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--veg">Vegetarian</span><span class="tag tag--new">New</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="ca-phe"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Cà Phê Sữa Đá (Iced Coffee)</h3><span class="dish__price">30,000 ₫</span></div><p class="dish__desc">Strong Vietnamese coffee with sweet condensed milk.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--popular">Popular</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="tra-da"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Trà Đá (Iced Tea)</h3><span class="dish__price">15,000 ₫</span></div><p class="dish__desc">Refreshing house iced tea.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--veg">Vegetarian</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><article class="dish" data-id="sinh-to"><div class="dish__emoji" aria-hidden="true"></div><div class="dish__body"><div class="dish__head"><h3 class="dish__name">Sinh Tố Xoài (Mango Smoothie)</h3><span class="dish__price">40,000 ₫</span></div><p class="dish__desc">Fresh mango blended with ice.</p><div class="dish__foot"><div class="dish__tags"><span class="tag tag--veg">Vegetarian</span><span class="tag tag--new">New</span></div><button class="btn btn--primary btn--sm dish__add" type="button">+ Add</button></div></div></article><!--MENU_END--></div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: MENU | END ===== -->
+
+    <!-- ===== BLOCK: GALLERY | START ===== -->
+    <!-- EDIT: images/emojis/gradients in js/data.js (GALLERY) + heading text (i18n values). LOCK: structure, ID (#galleryGrid), render logic. -->
+    <section class="gallery section" id="gallery">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__eyebrow" data-i18n="gallery.eyebrow">A look inside</p>
+          <h2 class="section__title" data-i18n="gallery.title">Gallery</h2>
+        </header>
+        <div class="gallery__grid" id="galleryGrid"><!--GALLERY_START--><div class="gallery__item" style="background:var(--c-surface-alt)"></div><div class="gallery__item" style="background:var(--c-surface-alt)"></div><div class="gallery__item" style="background:var(--c-surface-alt)"></div><div class="gallery__item" style="background:var(--c-surface-alt)"></div><div class="gallery__item" style="background:var(--c-surface-alt)"></div><div class="gallery__item" style="background:var(--c-surface-alt)"></div><!--GALLERY_END--></div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: GALLERY | END ===== -->
+
+    <!-- ===== BLOCK: REVIEWS | START ===== -->
+    <!-- EDIT: reviews in js/data.js (REVIEWS) + heading text (i18n values). LOCK: structure, ID (#reviewsGrid), render logic. -->
+    <section class="reviews section section--alt">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__eyebrow" data-i18n="reviews.eyebrow">Loved by travelers</p>
+          <h2 class="section__title" data-i18n="reviews.title">What our guests say</h2>
+        </header>
+        <div class="reviews__grid" id="reviewsGrid"><!--REVIEWS_START--><article class="review card"><div class="review__stars">★★★★★</div><p class="review__text">“The grilled squid was incredible — fresh catch of the day and perfectly charred. Best seafood dinner in the city.”</p><p class="review__name">Marc · 🇫🇷</p></article><article class="review card"><div class="review__stars">★★★★★</div><p class="review__text">“Lively waterfront vibe and generous portions. Online ordering made pickup effortless.”</p><p class="review__name">Lin · 🇸🇬</p></article><article class="review card"><div class="review__stars">★★★★★</div><p class="review__text">“Staff helped us pick shellfish we hadn't tried before. Everything tasted ocean-fresh.”</p><p class="review__name">Anna · 🇩🇪</p></article><!--REVIEWS_END--></div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: REVIEWS | END ===== -->
+
+    <!-- ===== BLOCK: FAQ | START ===== -->
+    <!-- EDIT: question/answer text (i18n values: faq.*). LOCK: structure, IDs, classes, data-i18n attributes. -->
+    <section class="faq section" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__eyebrow" data-i18n="faq.eyebrow">Good to know</p>
+          <h2 id="faqTitle" class="section__title" data-i18n="faq.title">Frequently asked questions</h2>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q1">Do you have vegetarian and vegan options?</summary>
+            <div class="faq__a" data-i18n="faq.a1">Yes. We have a dedicated vegetarian section with dishes like tofu in tomato sauce and garlic water spinach, and many dishes can be prepared vegan on request.</div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q2">Do you take reservations?</summary>
+            <div class="faq__a" data-i18n="faq.a2">Yes, you can book a table for free in seconds using the form on this page. We confirm by WhatsApp within a few minutes.</div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q3">What are your opening hours?</summary>
+            <div class="faq__a" data-i18n="faq.a3">We are open daily from 11:00 to 23:00, including weekends and most holidays.</div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q4">What is the price range?</summary>
+            <div class="faq__a" data-i18n="faq.a4">Most main dishes are between 35,000₫ and 95,000₫ — affordable, with generous portions. Cash and major cards are accepted.</div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q5">Do you offer takeaway or pickup?</summary>
+            <div class="faq__a" data-i18n="faq.a5">Yes. You can order online from our menu for pickup, and we'll have it freshly prepared when you arrive.</div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q" data-i18n="faq.q6">Do you have English-speaking staff and where are you located?</summary>
+            <div class="faq__a" data-i18n="faq.a6">Yes, our staff speak English. You'll find us at 45 Nguyễn Cơ Thạch in Thủ Đức, Ho Chi Minh City, a short walk from the Saigon River promenade.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: FAQ | END ===== -->
+
+    <!-- ===== BLOCK: RESERVE | START ===== -->
+    <!-- EDIT: lead text + perks (i18n values). LOCK: form fields, IDs, contact toggle, channel picker, POST-first submit logic, confirmation panel, honeypot. -->
+    <section class="reserve section" id="reserve">
+      <div class="container reserve__inner">
+        <div class="reserve__text">
+          <p class="section__eyebrow" data-i18n="reserve.eyebrow">Plan your visit</p>
+          <h2 class="section__title" data-i18n="reserve.title">Book a table</h2>
+          <p data-i18n="reserve.lead">Tell us when you're coming and we'll have a spot ready. We confirm by WhatsApp within a few minutes.</p>
+          <ul class="reserve__perks">
+            <li>✅ <span data-i18n="reserve.perk1">Free of charge, instant confirmation</span></li>
+            <li>👨‍👩‍👧 <span data-i18n="reserve.perk2">Groups of any size welcome</span></li>
+            <li>🌿 <span data-i18n="reserve.perk3">Tell us about allergies &amp; diets</span></li>
+          </ul>
+        </div>
+
+        <form class="form card" id="reserveForm" novalidate>
+          <div class="form__row">
+            <label class="form__field">
+              <span data-i18n="form.name">Name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <div class="form__field">
+              <div class="contact-head">
+                <span data-i18n="contact.label">Contact</span>
+                <div class="contact-toggle" id="reserveMethod" role="group" aria-label="Contact method">
+                  <button type="button" class="contact-toggle__btn is-active" data-method="phone" aria-label="Phone">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                  </button>
+                  <button type="button" class="contact-toggle__btn" data-method="email" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <input type="tel" name="contact" id="reserveContact" required autocomplete="tel" data-i18n-ph="form.phonePh" placeholder="Phone" />
+            </div>
+          </div>
+          <div class="form__row">
+            <label class="form__field">
+              <span data-i18n="form.date">Date</span>
+              <input type="date" name="date" required />
+            </label>
+            <label class="form__field">
+              <span data-i18n="form.time">Time</span>
+              <input type="time" name="time" required />
+            </label>
+            <label class="form__field form__field--sm">
+              <span data-i18n="form.guests">Guests</span>
+              <input type="number" name="guests" min="1" max="40" value="2" required />
+            </label>
+          </div>
+          <label class="form__field">
+            <span data-i18n="form.notes">Notes (allergies, occasion…)</span>
+            <textarea name="notes" rows="2"></textarea>
+          </label>
+          <div class="form__actions">
+            <div class="chan" id="reserveChan" hidden>
+              <button class="chan__btn chan__btn--whatsapp is-active" type="button" data-app="whatsapp" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <span>WhatsApp</span>
+              </button>
+              <button class="chan__btn chan__btn--zalo" type="button" data-app="zalo" aria-label="Zalo">
+                <svg viewBox="0 0 24 24" fill="#0068FF" aria-hidden="true"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.64 1.47 4.98 3.76 6.47L5 22l5.28-2.91c.55.08 1.12.12 1.72.12 5.52 0 10-3.82 10-8.5S17.52 2 12 2zm-2.5 11.5h-2v-5h2v5zm3 0h-2v-5h2v5zm3 0h-2v-5h2v5z"/></svg>
+                <span>Zalo</span>
+              </button>
+            </div>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn--primary btn--block" id="reserveNow" type="button">
+              <span data-i18n="form.bookNow">Book now</span>
+              <svg class="btn__icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </button>
+            <div class="confirm" id="reserveConfirm" hidden>
+              <p class="confirm__status" id="reserveConfirmStatus"></p>
+              <div class="confirm__fallback" id="reserveConfirmFallback" hidden></div>
+            </div>
+            <p class="form__hint" data-i18n="privacy.note">We only use your details to confirm this order or booking.</p>
+          </div>
+          <p class="form__hint" data-i18n="form.hint">No payment required to reserve.</p>
+        </form>
+      </div>
+    </section>
+    <!-- ===== BLOCK: RESERVE | END ===== -->
+
+    <!-- ===== BLOCK: VISIT | START ===== -->
+    <!-- EDIT: address/hours/phone/email text, map src, directions/WhatsApp href. LOCK: structure, ID, data-i18n attributes. -->
+    <section class="visit section section--alt" id="visit">
+      <div class="container visit__inner">
+        <div class="visit__info">
+          <p class="section__eyebrow" data-i18n="visit.eyebrow">Find us</p>
+          <h2 class="section__title" data-i18n="visit.title">Visit Shisherman</h2>
+
+          <ul class="visit__list">
+            <li>
+              <strong data-i18n="visit.addressLabel">Address</strong>
+              <span data-fact="address">45 Nguyễn Cơ Thạch, Thủ Đức, Ho Chi Minh City, Vietnam</span>
+            </li>
+            <li>
+              <strong data-i18n="visit.hoursLabel">Hours</strong>
+              <span data-i18n="visit.hours">Mon–Sun · 11:00 – 23:00</span>
+            </li>
+            <li>
+              <strong data-i18n="visit.phoneLabel">Phone</strong>
+              <a data-fact="tel" href="tel:+84901234567">+84 901 234 567</a>
+            </li>
+            <li>
+              <strong data-i18n="visit.emailLabel">Email</strong>
+              <a data-fact="email" href="mailto:hello@shisherman.vn">hello@shisherman.vn</a>
+            </li>
+          </ul>
+
+          <div class="visit__actions">
+            <a class="btn btn--primary" target="_blank" rel="noopener" data-fact="directions"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Nguyen+Co+Thach+Ho+Chi+Minh"
+              data-i18n="visit.directions">Get directions</a>
+            <a class="btn btn--whatsapp" target="_blank" rel="noopener" data-fact="whatsapp"
+              href="https://wa.me/84901234567" data-i18n="visit.whatsapp">Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="visit__map">
+          <iframe
+            title="Map"
+            data-fact="mapSrc"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Nguyen+Co+Thach+Ho+Chi+Minh&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+    <!-- ===== BLOCK: VISIT | END ===== -->
+  </main>
+
+  <!-- ===== BLOCK: FOOTER | START ===== -->
+  <!-- EDIT: brand line, link labels, contact text (i18n values + contact details). LOCK: structure, classes. -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="nav__logo-mark" data-fact="logo">🐟</span>
+        <strong data-fact="name">Shisherman</strong>
+        <p data-i18n="footer.tagline">Fresh seafood by the river in Ho Chi Minh City.</p>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="#reserve" data-i18n="nav.reserve">Book a table</a>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <span data-fact="address">45 Nguyễn Cơ Thạch, Thủ Đức, Ho Chi Minh City, Vietnam</span>
+        <a data-fact="tel" href="tel:+84901234567">+84 901 234 567</a>
+        <a data-fact="email" href="mailto:hello@shisherman.vn">hello@shisherman.vn</a>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="container">
+        <span>© <span id="year"></span> <span data-fact="name">Shisherman</span>.</span>
+        <span data-i18n="footer.built">Built with care for travelers.</span>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== BLOCK: FOOTER | END ===== -->
+
+  <!-- ===== BLOCK: CART DRAWER + TOAST | START ===== -->
+  <!-- EDIT: labels (i18n values) only. LOCK: ALL ordering machinery — fields, IDs, channel picker, confirmation panel, honeypot, DOM structure. -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Your order">
+    <header class="cart__head">
+      <h3 data-i18n="cart.title">Your order</h3>
+      <button class="cart__close" id="cartClose" type="button" aria-label="Close">✕</button>
+    </header>
+
+    <div class="cart__items" id="cartItems"></div>
+
+    <div class="cart__empty" id="cartEmpty">
+      <p>🍽️</p>
+      <p data-i18n="cart.empty">Your order is empty. Add some dishes from the menu!</p>
+    </div>
+
+    <footer class="cart__foot" id="cartFoot" hidden>
+      <div class="cart__total">
+        <span data-i18n="cart.total">Total</span>
+        <strong id="cartTotal">0</strong>
+      </div>
+
+      <div class="form__row">
+        <label class="form__field">
+          <span data-i18n="cart.orderType">Order type</span>
+          <select id="orderType">
+            <option value="dinein" data-i18n="cart.dinein" selected>Dine-in (table)</option>
+            <option value="pickup" data-i18n="cart.pickup">Pickup</option>
+          </select>
+        </label>
+        <label class="form__field">
+          <span data-i18n="form.guests">Guests</span>
+          <input type="number" id="orderGuests" min="1" max="40" value="2" />
+        </label>
+      </div>
+      <div class="form__row">
+        <label class="form__field">
+          <span data-i18n="cart.date">Date</span>
+          <input type="date" id="orderDate" />
+        </label>
+        <label class="form__field">
+          <span data-i18n="cart.time">Time</span>
+          <input type="time" id="orderTime" />
+        </label>
+      </div>
+      <input class="cart__note" id="orderName" type="text" data-i18n-ph="cart.namePh" placeholder="Your name" />
+      <div class="contact-head">
+        <div class="contact-toggle" id="orderMethod" role="group" aria-label="Contact method">
+          <button type="button" class="contact-toggle__btn is-active" data-method="phone" aria-label="Phone">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </button>
+          <button type="button" class="contact-toggle__btn" data-method="email" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <input class="cart__note" id="orderContact" type="tel" data-i18n-ph="cart.contactPh" placeholder="Phone" />
+
+      <div class="chan" id="orderChan" hidden>
+        <button class="chan__btn chan__btn--whatsapp is-active" type="button" data-app="whatsapp" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>WhatsApp</span>
+        </button>
+        <button class="chan__btn chan__btn--zalo" type="button" data-app="zalo" aria-label="Zalo">
+          <svg viewBox="0 0 24 24" fill="#0068FF" aria-hidden="true"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.64 1.47 4.98 3.76 6.47L5 22l5.28-2.91c.55.08 1.12.12 1.72.12 5.52 0 10-3.82 10-8.5S17.52 2 12 2zm-2.5 11.5h-2v-5h2v5zm3 0h-2v-5h2v5zm3 0h-2v-5h2v5z"/></svg>
+          <span>Zalo</span>
+        </button>
+      </div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn btn--primary btn--block" id="orderNow" type="button">
+        <span data-i18n="cart.orderNow">Order now</span>
+        <svg class="btn__icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </button>
+      <div class="confirm" id="orderConfirm" hidden>
+        <p class="confirm__status" id="orderConfirmStatus"></p>
+        <div class="confirm__fallback" id="orderConfirmFallback" hidden></div>
+      </div>
+      <p class="form__hint" data-i18n="privacy.note">We only use your details to confirm this order or booking.</p>
+      <button class="cart__clear" id="cartClear" type="button" data-i18n="cart.clear">Clear order</button>
+    </footer>
+  </aside>
+
+  <!-- toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ===== BLOCK: CART DRAWER + TOAST | END ===== -->
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <!-- shared isomorphic markup + JSON-LD builder (also used server-side by the edge) -->
+  <script src="js/render-core.js"></script>
+  <!-- content-loader merges published.json over the seed globals BEFORE app.js renders -->
+  <script src="js/content-loader.js"></script>
+  <script src="js/app.js"></script>
+  <!-- seo.js builds schema.org JSON-LD from the live data (runs after merge + render) -->
+  <script src="js/seo.js"></script>
+</body>
+</html>

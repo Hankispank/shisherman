@@ -1,0 +1,238 @@
+/*
+ * ============================================================
+ *  render-core.js — SHARED, ISOMORPHIC RENDER MODULE (LOCKED)
+ * ------------------------------------------------------------
+ *  Pure functions that turn content data + lang + currency into
+ *  HTML strings and the schema.org JSON-LD graph. NO window /
+ *  document dependencies — runs identically in the browser
+ *  (js/app.js, js/seo.js) AND on the server (Netlify Edge
+ *  Function netlify/edge-functions/render.js).
+ *
+ *  This is the single source of markup so the crawlable
+ *  (server-baked) page and the interactive (browser) page never
+ *  drift. See Plans/seo-ai-remediation-plan.md (WS-A).
+ * ============================================================
+ */
+(function (global) {
+  "use strict";
+
+  var TAG_LABELS = {
+    veg: { en: "Vegetarian", vi: "Chay", cls: "tag--veg" },
+    spicy: { en: "Spicy", vi: "Cay", cls: "tag--spicy" },
+    popular: { en: "Popular", vi: "Phổ biến", cls: "tag--popular" },
+    new: { en: "New", vi: "Mới", cls: "tag--new" },
+  };
+
+  function pick(obj, lang) {
+    if (!obj) return "";
+    return obj[lang] || obj.en || "";
+  }
+
+  function attr(s) {
+    return String(s == null ? "" : s).replace(/"/g, "&quot;");
+  }
+
+  function repeat(s, n) {
+    var out = "";
+    for (var i = 0; i < (n || 0); i++) out += s;
+    return out;
+  }
+
+  function money(n, currency, lang) {
+    var c = currency || {};
+    var num = Number(n).toLocaleString(lang === "vi" ? "vi-VN" : "en-US", {
+      minimumFractionDigits: c.decimals || 0,
+      maximumFractionDigits: c.decimals || 0,
+    });
+    return c.position === "before" ? c.symbol + num : num + " " + c.symbol;
+  }
+
+  /* ---------- markup templates (identical browser + server) ---------- */
+
+  // ctx = { lang, currency, t }
+  function dishCardHTML(item, ctx) {
+    var lang = ctx.lang;
+    var name = pick(item.name, lang);
+    var desc = pick(item.desc, lang);
+    var tags = (item.tags || [])
+      .filter(function (x) { return TAG_LABELS[x]; })
+      .map(function (x) {
+        return '<span class="tag ' + TAG_LABELS[x].cls + '">' + TAG_LABELS[x][lang] + "</span>";
+      })
+      .join("");
+    var photo = item.image
+      ? '<div class="dish__emoji"><img src="' + attr(item.image) + '" alt="' + attr(name) +
+        '" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>'
+      : '<div class="dish__emoji" aria-hidden="true"></div>';
+    return (
+      '<article class="dish" data-id="' + attr(item.id) + '">' +
+      photo +
+      '<div class="dish__body">' +
+      '<div class="dish__head">' +
+      '<h3 class="dish__name">' + name + "</h3>" +
+      '<span class="dish__price">' + money(item.price, ctx.currency, lang) + "</span>" +
+      "</div>" +
+      '<p class="dish__desc">' + desc + "</p>" +
+      '<div class="dish__foot">' +
+      '<div class="dish__tags">' + tags + "</div>" +
+      '<button class="btn btn--primary btn--sm dish__add" type="button">+ ' + ctx.t("menu.add") + "</button>" +
+      "</div></div></article>"
+    );
+  }
+
+  function menuTabHTML(cat, activeId, lang) {
+    var active = cat.id === activeId ? " is-active" : "";
+    return (
+      '<button class="menu__tab' + active + '" type="button" role="tab" data-cat="' +
+      attr(cat.id) + '">' + pick(cat.name, lang) + "</button>"
+    );
+  }
+
+  function reviewCardHTML(r, lang) {
+    return (
+      '<article class="review card">' +
+      '<div class="review__stars">' + repeat("★", r.stars || 5) + "</div>" +
+      '<p class="review__text">“' + pick(r.text, lang) + "”</p>" +
+      '<p class="review__name">' + (r.name || "") + "</p></article>"
+    );
+  }
+
+  function galleryItemHTML(g, lang) {
+    if (g.type === "image" && g.url) {
+      return (
+        '<div class="gallery__item"><img src="' + attr(g.url) + '" alt="' +
+        attr(pick(g.alt, lang)) +
+        '" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>'
+      );
+    }
+    return '<div class="gallery__item" style="background:var(--c-surface-alt)"></div>';
+  }
+
+  /* ---------- collect FAQ Q&A from a translation function ---------- */
+  function collectFaq(t) {
+    var out = [];
+    for (var i = 1; i <= 50; i++) {
+      var qKey = "faq.q" + i;
+      var aKey = "faq.a" + i;
+      var q = t(qKey);
+      var a = t(aKey);
+      if (q === qKey || a === aKey) break; // key not found → stop
+      out.push({ q: q, a: a });
+    }
+    return out;
+  }
+
+  /* ---------- JSON-LD graph (schema.org) ---------- */
+  // p = { origin, config, currency, menuCategories, menuItems, reviews,
+  //       seoConfig, faq, description, address, telephone, lang }
+  function buildJsonLd(p) {
+    var base = (p.origin || "").replace(/\/$/, "");
+    var restaurantUrl = base + "/";
+    var seo = p.seoConfig || {};
+    var cur = p.currency || {};
+    var lang = p.lang || "en";
+
+    // reviews + aggregate
+    var reviewNodes = [], aggregate = null;
+    if (p.reviews && p.reviews.length) {
+      reviewNodes = p.reviews.map(function (r) {
+        return {
+          "@type": "Review",
+          author: { "@type": "Person", name: (r.name || "").replace(/\s*·.*$/, "").trim() || "Guest" },
+          reviewRating: { "@type": "Rating", ratingValue: String(r.stars || 5), bestRating: "5" },
+          reviewBody: pick(r.text, lang),
+        };
+      });
+      var sum = p.reviews.reduce(function (a, r) { return a + (r.stars || 0); }, 0);
+      aggregate = {
+        "@type": "AggregateRating",
+        ratingValue: (sum / p.reviews.length).toFixed(1),
+        reviewCount: String(p.reviews.length),
+        bestRating: "5",
+      };
+    }
+
+    // menu
+    var sections = (p.menuCategories || []).map(function (c) {
+      var items = (p.menuItems || [])
+        .filter(function (m) { return m.cat === c.id; })
+        .map(function (m) {
+          var item = {
+            "@type": "MenuItem",
+            name: pick(m.name, lang),
+            description: pick(m.desc, lang),
+            offers: { "@type": "Offer", price: String(m.price), priceCurrency: cur.code || "USD" },
+          };
+          if (m.tags && m.tags.indexOf("veg") !== -1) {
+            item.suitableForDiet = "https://schema.org/VegetarianDiet";
+          }
+          return item;
+        });
+      return { "@type": "MenuSection", name: pick(c.name, lang), hasMenuItem: items };
+    }).filter(function (s) { return s.hasMenuItem.length > 0; });
+
+    var menu = { "@type": "Menu", "@id": restaurantUrl + "#menu", hasMenuSection: sections };
+
+    // restaurant
+    var restaurant = {
+      "@type": "Restaurant",
+      "@id": base + "/#restaurant",
+      name: (p.config && p.config.name) || "Restaurant",
+      description: p.description || "",
+      url: restaurantUrl,
+      servesCuisine: seo.servesCuisine || [],
+      acceptsReservations: true,
+      hasMenu: restaurantUrl + "#menu",
+    };
+    if (seo.priceRange) restaurant.priceRange = seo.priceRange;
+    var addr = p.address || seo.address;
+    if (addr) restaurant.address = { "@type": "PostalAddress", streetAddress: addr };
+    var tel = p.telephone || seo.telephone;
+    if (tel) restaurant.telephone = tel;
+    if (p.config && p.config.email) restaurant.email = p.config.email;
+    if (seo.geo && seo.geo.lat) {
+      restaurant.geo = { "@type": "GeoCoordinates", latitude: seo.geo.lat, longitude: seo.geo.lng };
+    }
+    if (seo.openingHours && seo.openingHours.length) {
+      restaurant.openingHoursSpecification = seo.openingHours.map(function (h) {
+        return { "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: h.opens, closes: h.closes };
+      });
+    }
+    if (seo.acceptedPayments && seo.acceptedPayments.length) restaurant.paymentAccepted = seo.acceptedPayments.join(", ");
+    if (seo.sameAs && seo.sameAs.length) restaurant.sameAs = seo.sameAs;
+    if (seo.ogImage) restaurant.image = seo.ogImage;
+    if (aggregate) restaurant.aggregateRating = aggregate;
+    if (reviewNodes.length) restaurant.review = reviewNodes;
+
+    var graph = [
+      restaurant,
+      menu,
+      { "@type": "WebSite", "@id": base + "/#website", url: restaurantUrl, name: (p.config && p.config.name) || "Restaurant" },
+    ];
+
+    if (p.faq && p.faq.length) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": base + "/#faq",
+        mainEntity: p.faq.map(function (qa) {
+          return { "@type": "Question", name: qa.q, acceptedAnswer: { "@type": "Answer", text: qa.a } };
+        }),
+      });
+    }
+
+    return { "@context": "https://schema.org", "@graph": graph };
+  }
+
+  var api = {
+    TAG_LABELS: TAG_LABELS,
+    money: money,
+    dishCardHTML: dishCardHTML,
+    menuTabHTML: menuTabHTML,
+    reviewCardHTML: reviewCardHTML,
+    galleryItemHTML: galleryItemHTML,
+    collectFaq: collectFaq,
+    buildJsonLd: buildJsonLd,
+  };
+
+  global.RenderCore = api;
+})(typeof window !== "undefined" ? window : this);
