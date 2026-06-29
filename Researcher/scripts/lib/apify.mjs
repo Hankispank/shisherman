@@ -132,7 +132,9 @@ export function normaliseApifyReviews(item) {
     stars: r.stars || r.rating || r.score || 5,
     name: r.name || r.authorName || r.reviewer || `Guest ${i + 1}`,
     text: { en: r.text || r.reviewText || r.comment || "" },
+    url: r.reviewUrl || r.url || "",
+    source: "Google",
     publishedAt: r.publishedAt || r.date || null,
-    source: "apify",
+    source_kind: "apify",
   }));
 }

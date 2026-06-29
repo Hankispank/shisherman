@@ -195,6 +195,44 @@
     document.body.style.overflow = "";
   }
 
+  /* ---------- gallery lightbox ---------- */
+  let lightboxEl = null, lightboxImg = null, lightboxReturnFocus = null;
+  function ensureLightbox() {
+    if (lightboxEl) return;
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "lightbox";
+    lightboxEl.id = "lightbox";
+    lightboxEl.setAttribute("role", "dialog");
+    lightboxEl.setAttribute("aria-modal", "true");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    lightboxEl.innerHTML =
+      '<button class="lightbox__close" type="button" aria-label="' + t("gallery.close") + '">✕</button>' +
+      '<img class="lightbox__img" alt="">';
+    document.body.appendChild(lightboxEl);
+    lightboxImg = lightboxEl.querySelector(".lightbox__img");
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target.closest(".lightbox__close")) closeLightbox();
+    });
+  }
+  function openLightbox(src, alt) {
+    ensureLightbox();
+    lightboxReturnFocus = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightboxEl.classList.add("is-open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lightboxEl.querySelector(".lightbox__close").focus();
+  }
+  function closeLightbox() {
+    if (!lightboxEl || !lightboxEl.classList.contains("is-open")) return;
+    lightboxEl.classList.remove("is-open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lightboxImg.src = "";
+    if (lightboxReturnFocus && lightboxReturnFocus.focus) lightboxReturnFocus.focus();
+  }
+
   /* ---------- build messages & send ---------- */
   function ti(key, vars = {}) {
     let s = t(key);
@@ -639,6 +677,12 @@
     renderCart();
     initReservation();
 
+    $("#galleryGrid").addEventListener("click", (e) => {
+      const tile = e.target.closest(".gallery__item--photo");
+      if (!tile) return;
+      openLightbox(tile.getAttribute("data-full"), tile.getAttribute("data-alt"));
+    });
+
     prefillDateTime($("#orderDate"), $("#orderTime"));
     setupChannelPicker($("#orderContact"), $("#orderChan"), $("#orderNow"), {
       subject: `${cfg.name} — order`,
@@ -675,7 +719,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeCart();
+      if (e.key === "Escape") { closeCart(); closeLightbox(); }
     });
   });
 })();

@@ -11,33 +11,28 @@
  * ============================================================
  */
 window.SITE_CONFIG = {
-  name: "Shisherman",
+  name: "The Fisherman Garden Vegan Restaurant & Cafe",
 
-  shortName: "Shisherman",
+  shortName: "The Fisherman",
 
-  whatsapp: "84901234567",
+  whatsapp: "84905660623",
 
-  zalo: "84901234567",
+  zalo: "84905660623",
 
-  email: "orders@shisherman.vn",
+  email: "hello@thefisherman.vn",
 
-  web3formsKey: "00000000-0000-4000-8000-000000000001",
+  web3formsKey: "00000000-0000-4000-8000-000000000002",
   endpoint: "https://api.web3forms.com/submit",
 
-  currency: {
-    code: "VND",
-    symbol: "₫",
-    position: "after",
-    decimals: 0,
-  },
+  currency: {"code":"VND","symbol":"₫","position":"after","decimals":0},
 
-  telephoneDisplay: "+84 901 234 567",
-  telephoneHref:    "84901234567",
-  email_public:     "hello@shisherman.vn",
-  address:          "45 Nguyễn Cơ Thạch, Thủ Đức, Ho Chi Minh City, Vietnam",
-  geo:              { lat: 10.7769, lng: 106.7297 },
-  hours: [{ days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], opens: "11:00", closes: "23:00" }],
-  mapEmbedSrc:      "https://www.google.com/maps?q=Nguyen+Co+Thach+Ho+Chi+Minh&output=embed",
-  directionsHref:   "https://www.google.com/maps/search/?api=1&query=Nguyen+Co+Thach+Ho+Chi+Minh",
-  logo:             "🐟",
+  telephoneDisplay: "+84 90 566 06 23",
+  telephoneHref:    "84905660623",
+  email_public:     "",
+  address:          "An Bang Beach, Cẩm An, Hội An, Quảng Nam, Vietnam",
+  geo:              {"lat":15.9122433,"lng":108.3416928},
+  hours: [{"days":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"opens":"08:00","closes":"21:00"}],
+  mapEmbedSrc:      "https://www.google.com/maps?q=An%20Bang%20Beach%2C%20C%E1%BA%A9m%20An%2C%20H%E1%BB%99i%20An%2C%20Qu%E1%BA%A3ng%20Nam%2C%20Vietnam&output=embed",
+  directionsHref:   "https://www.google.com/maps/search/?api=1&query=An%20Bang%20Beach%2C%20C%E1%BA%A9m%20An%2C%20H%E1%BB%99i%20An%2C%20Qu%E1%BA%A3ng%20Nam%2C%20Vietnam",
+  logo:             "🎣",
 };

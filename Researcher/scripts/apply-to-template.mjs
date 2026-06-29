@@ -178,6 +178,8 @@ async function main() {
     stars: r.stars || 5,
     name: r.name,
     text: r.text?.en ? r.text : { en: r.text || "", vi: r.text || "" },
+    url: r.url || "",
+    source: r.source || "",
   }));
 
   // ── data.js (menu / gallery / reviews) ──

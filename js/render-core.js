@@ -89,20 +89,34 @@
   }
 
   function reviewCardHTML(r, lang) {
-    return (
-      '<article class="review card">' +
+    var inner =
       '<div class="review__stars">' + repeat("★", r.stars || 5) + "</div>" +
       '<p class="review__text">“' + pick(r.text, lang) + "”</p>" +
-      '<p class="review__name">' + (r.name || "") + "</p></article>"
-    );
+      '<p class="review__name">' + (r.name || "") + "</p>";
+    if (r.url) {
+      var label = r.source || "source";
+      return (
+        '<a class="review card review--link" href="' + attr(r.url) + '"' +
+        ' target="_blank" rel="noopener noreferrer"' +
+        ' aria-label="' + attr("Read " + (r.name || "this") + " review on " + label + " (opens in a new tab)") + '">' +
+        inner +
+        '<span class="review__source">Read on ' + attr(label) + ' <span aria-hidden="true">↗</span></span>' +
+        "</a>"
+      );
+    }
+    return '<article class="review card">' + inner + "</article>";
   }
 
   function galleryItemHTML(g, lang) {
     if (g.type === "image" && g.url) {
+      var altText = pick(g.alt, lang);
+      var full = g.urlFull || g.url;
       return (
-        '<div class="gallery__item"><img src="' + attr(g.url) + '" alt="' +
-        attr(pick(g.alt, lang)) +
-        '" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>'
+        '<button class="gallery__item gallery__item--photo" type="button"' +
+        ' data-full="' + attr(full) + '" data-alt="' + attr(altText) + '"' +
+        ' aria-label="' + attr(altText || "Enlarge photo") + '">' +
+        '<img src="' + attr(g.url) + '" alt="' + attr(altText) +
+        '" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></button>'
       );
     }
     return '<div class="gallery__item" style="background:var(--c-surface-alt)"></div>';
@@ -136,12 +150,14 @@
     var reviewNodes = [], aggregate = null;
     if (p.reviews && p.reviews.length) {
       reviewNodes = p.reviews.map(function (r) {
-        return {
+        var node = {
           "@type": "Review",
           author: { "@type": "Person", name: (r.name || "").replace(/\s*·.*$/, "").trim() || "Guest" },
           reviewRating: { "@type": "Rating", ratingValue: String(r.stars || 5), bestRating: "5" },
           reviewBody: pick(r.text, lang),
         };
+        if (r.url) node.url = r.url;
+        return node;
       });
       var sum = p.reviews.reduce(function (a, r) { return a + (r.stars || 0); }, 0);
       aggregate = {

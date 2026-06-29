@@ -31,13 +31,13 @@ window.SEO_CONFIG = {
 
   // Absolute URL to a share/hero image (≥1200×630 ideal). Drives
   // og:image and the Restaurant `image`. Leave "" to skip.
-  ogImage: "",
+  ogImage: "https://shisherman.netlify.app/assets/research/fisherman-hero.jpg",
 
   // Google "$"–"$$$$" style affordability band.
-  priceRange: "$$",
+  priceRange: "$",
 
   // Cuisine type(s) the assistant can match on.
-  servesCuisine: ["Seafood", "Vietnamese"],
+  servesCuisine: ["Vegan restaurant","Vietnamese restaurant","Cafe"],
 
   // Accepted payment methods (free text).
   acceptedPayments: ["Cash", "Credit Card"],
@@ -52,7 +52,7 @@ window.SEO_CONFIG = {
 
   // Authoritative external profiles (Google Business, Facebook,
   // Instagram, TripAdvisor, Yelp…). Strongly improves entity trust.
-  sameAs: [],
+  sameAs: ["https://www.facebook.com/theFishermanAnBang/","https://www.instagram.com/thefisherman_vegan/","https://www.tripadvisor.com/Restaurant_Review-g298082-d13861647-Reviews-The_Fisherman_Vegan_Restaurant-Hoi_An_Quang_Nam_Province.html"],
 };
 
 /* ===== LOCKED ENGINE — DO NOT EDIT below this line ===== */

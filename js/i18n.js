@@ -16,9 +16,9 @@
  */
 window.TRANSLATIONS = {
   en: {
-    "meta.title": "Shisherman — Fresh Seafood Restaurant",
+    "meta.title": "The Fisherman Vegan Restaurant & Cafe — Beachfront Vegan Dining, Hoi An",
     "meta.description":
-      "Shisherman — daily catch seafood by the river. Menu, reservations & online ordering.",
+      "An Bang Beach's first all-vegan restaurant, in a tranquil garden by the sea in Hội An. Buddha bowls, vegan burgers, phở, pizza, smoothies, juices & cocktails — family-run, plant-based, plastic-free.",
 
     "contact.label": "Contact",
     "contact.phone": "Phone",
@@ -30,59 +30,64 @@ window.TRANSLATIONS = {
     "nav.visit": "Visit",
     "nav.reserve": "Book a table",
 
-    "hero.eyebrow": "Riverside · Since 2012",
-    "hero.title": "Ocean-fresh seafood, straight from the boat",
+    "hero.eyebrow": "An Bang Beach · Hội An",
+    "hero.title": "Beachfront vegan food at The Fisherman",
     "hero.subtitle":
-      "Daily catch, charcoal grills, and a relaxed waterfront welcome for locals and travelers.",
+      "An Bang's first vegan restaurant by the sea — plant-based food cooked with love in a tranquil garden, by a family of former fishermen.",
     "hero.viewMenu": "View menu",
     "hero.book": "Book a table",
-    "hero.badgeReviews": "(1,200+ reviews)",
-    "hero.badgeVeg": "Vegetarian options",
-    "hero.badgeOpen": "Open daily 11:00–23:00",
+    "hero.badgeReviews": "(Highly rated by guests)",
+    "hero.badgeVeg": "100% vegan menu",
+    "hero.badgeOpen": "Open daily 08:00–21:00",
 
     "highlight.fresh.title": "Fresh every day",
     "highlight.fresh.text":
-      "We buy from local fishermen each morning — crab, prawns, squid and seasonal shellfish.",
-    "highlight.recipes.title": "Coastal recipes",
-    "highlight.recipes.text": "Grilled, steamed and wok-tossed dishes inspired by Vietnam's fishing villages.",
+      "Fresh local produce, herbs and plant-based ingredients prepared every morning.",
+    "highlight.recipes.title": "Creative vegan kitchen",
+    "highlight.recipes.text": "International and Vietnamese plant-based dishes, juices and smoothie bowls.",
     "highlight.friendly.title": "Traveler-friendly",
     "highlight.friendly.text": "English-speaking staff, allergy info, and easy online ordering.",
     "highlights.title": "Why guests love us",
 
     "menu.eyebrow": "Our kitchen",
     "menu.title": "Menu",
-    "menu.lead": "Tap a dish to have us already prepare your order. Prices include tax.",
+    "menu.lead": "Our full plant-based menu — tap a dish to add it to your order. Prices include tax.",
     "menu.add": "Add",
     "menu.added": "added to your order",
 
     "about.eyebrow": "Our story",
-    "about.title": "From our family to your table",
+    "about.title": "Why a vegan restaurant is called The Fisherman",
     "about.p1":
-      "Shisherman started in 2012 when Uncle Minh brought his fishing boat upriver and opened a tiny grill shack. Today it's a lively seafood house — but we still serve whatever came off the boat that morning.",
+      "Most people wonder why a vegan restaurant is called The Fisherman. Our family has a long history of fishing these waters — our ancestors fished to feed their families, and our own father made his living as a full-time fisherman. Together with his children, we opened a seafood restaurant in An Bang many years ago, back when it was still a sleepy seaside village.",
     "about.p2":
-      "Pull up a chair, crack open a crab, and watch the boats go by. That's the Shisherman way.",
+      "Then times changed. The ocean suffers from over-fishing and the waters are clouded with plastic; eating seafood is no longer healthy or sustainable. So together we made a decision — we would change our menu and create An Bang's very first vegan restaurant by the sea.",
+    "about.p3":
+      "Almost a decade later, we cook fresh, nutritious local produce in the beauty and tranquillity of a garden setting — food that reflects our respect and love for animals and the natural environment.",
+    "about.p4":
+      "In honour of our forefathers we have kept the name, The Fisherman — but we like to think of ourselves as 'the good fisherman', who cares for the wellbeing of all living things. We hope you enjoy your food, prepared and served with love.",
     "about.cta": "Reserve a table",
 
     "gallery.eyebrow": "A look inside",
     "gallery.title": "Gallery",
+    "gallery.close": "Close",
 
     "reviews.eyebrow": "Loved by travelers",
     "reviews.title": "What our guests say",
 
     "faq.eyebrow": "Good to know",
     "faq.title": "Frequently asked questions",
-    "faq.q1": "Do you have vegetarian and vegan options?",
-    "faq.a1": "Yes. We have a dedicated vegetarian section with dishes like tofu in tomato sauce and garlic water spinach, and many dishes can be prepared vegan on request.",
+    "faq.q1": "Is everything on the menu vegan?",
+    "faq.a1": "Everything we serve is 100% vegan — from Buddha bowls and vegan burgers to vegan phở, pizza and house-made vegan cheese.",
     "faq.q2": "Do you take reservations?",
     "faq.a2": "Yes, you can book a table for free in seconds using the form on this page. We confirm by WhatsApp within a few minutes.",
     "faq.q3": "What are your opening hours?",
-    "faq.a3": "We are open daily from 11:00 to 23:00, including weekends and most holidays.",
+    "faq.a3": "We are open from 08:00 to 21:00.",
     "faq.q4": "What is the price range?",
-    "faq.a4": "Most main dishes are between 35,000₫ and 95,000₫ — affordable, with generous portions. Cash and major cards are accepted.",
+    "faq.a4": "Breakfast and starters from 50,000₫, most mains 80,000–120,000₫, and drinks from 15,000₫. Cash and major cards accepted.",
     "faq.q5": "Do you offer takeaway or pickup?",
     "faq.a5": "Yes. You can order online from our menu for pickup, and we'll have it freshly prepared when you arrive.",
     "faq.q6": "Do you have English-speaking staff and where are you located?",
-    "faq.a6": "Yes, our staff speak English. You'll find us at 45 Nguyễn Cơ Thạch in Thủ Đức, Ho Chi Minh City, a short walk from the Saigon River promenade.",
+    "faq.a6": "You'll find us at An Bang Beach, Cẩm An, Hội An, Quảng Nam, Vietnam.",
 
     "reserve.eyebrow": "Plan your visit",
     "reserve.title": "Book a table",
@@ -105,16 +110,16 @@ window.TRANSLATIONS = {
     "form.fillRequired": "Please fill in your name, contact, date and time.",
 
     "visit.eyebrow": "Find us",
-    "visit.title": "Visit Shisherman",
+    "visit.title": "Visit The Fisherman Garden Vegan Restaurant & Cafe",
     "visit.addressLabel": "Address",
     "visit.hoursLabel": "Hours",
-    "visit.hours": "Mon–Sun · 11:00 – 23:00",
+    "visit.hours": "Mon–Tue–Wed–Thu–Fri–Sat–Sun · 08:00 – 21:00",
     "visit.phoneLabel": "Phone",
     "visit.emailLabel": "Email",
     "visit.directions": "Get directions",
     "visit.whatsapp": "Chat on WhatsApp",
 
-    "footer.tagline": "Fresh seafood by the river in Ho Chi Minh City.",
+    "footer.tagline": "Beachfront all-vegan dining on An Bang Beach, Hội An.",
     "footer.explore": "Explore",
     "footer.contact": "Contact",
     "footer.built": "Built with care for travelers.",
@@ -162,9 +167,9 @@ window.TRANSLATIONS = {
   },
 
   vi: {
-    "meta.title": "Shisherman — Nhà hàng hải sản tươi sống",
+    "meta.title": "The Fisherman — Nhà hàng chay ven biển tại Hội An",
     "meta.description":
-      "Shisherman — hải sản tươi mỗi ngày bên sông. Thực đơn, đặt bàn & đặt món trực tuyến.",
+      "Nhà hàng chay đầu tiên ven biển An Bàng, trong khu vườn yên bình tại Hội An. Buddha bowl, burger chay, phở, pizza, sinh tố, nước ép & cocktail — gia đình, thuần chay, không nhựa dùng một lần.",
 
     "contact.label": "Liên hệ",
     "contact.phone": "Điện thoại",
@@ -176,59 +181,64 @@ window.TRANSLATIONS = {
     "nav.visit": "Ghé thăm",
     "nav.reserve": "Đặt bàn",
 
-    "hero.eyebrow": "Bên sông · Từ năm 2012",
-    "hero.title": "Hải sản tươi sống, thẳng từ thuyền",
+    "hero.eyebrow": "Biển An Bàng · Hội An",
+    "hero.title": "Ẩm thực chay ven biển tại The Fisherman",
     "hero.subtitle":
-      "Hải sản trong ngày, nướng than hồng và không gian bên sông thân thiện với mọi du khách.",
+      "Nhà hàng chay đầu tiên ven biển An Bàng — món thuần chay nấu bằng cả tấm lòng trong khu vườn yên bình, bởi gia đình ngư dân xưa.",
     "hero.viewMenu": "Xem thực đơn",
     "hero.book": "Đặt bàn",
-    "hero.badgeReviews": "(1.200+ đánh giá)",
-    "hero.badgeVeg": "Có món chay",
-    "hero.badgeOpen": "Mở cửa 11:00–23:00 hằng ngày",
+    "hero.badgeReviews": "(Được khách đánh giá cao)",
+    "hero.badgeVeg": "Thực đơn 100% chay",
+    "hero.badgeOpen": "Mở cửa 08:00–21:00 hằng ngày",
 
     "highlight.fresh.title": "Tươi mới mỗi ngày",
     "highlight.fresh.text":
-      "Mỗi sáng chúng tôi mua trực tiếp từ ngư dân — cua, tôm, mực và hải sản theo mùa.",
-    "highlight.recipes.title": "Món ven biển",
-    "highlight.recipes.text": "Nướng, hấp và xào theo phong cách làng chài Việt Nam.",
+      "Rau củ, thảo mộc và nguyên liệu thuần chay được chuẩn bị tươi mỗi sáng.",
+    "highlight.recipes.title": "Bếp chay sáng tạo",
+    "highlight.recipes.text": "Món chay quốc tế và Việt Nam, nước ép và sinh tố.",
     "highlight.friendly.title": "Thân thiện với du khách",
     "highlight.friendly.text": "Nhân viên nói tiếng Anh, thông tin dị ứng và đặt món dễ dàng.",
     "highlights.title": "Vì sao khách yêu thích chúng tôi",
 
     "menu.eyebrow": "Gian bếp của chúng tôi",
     "menu.title": "Thực đơn",
-    "menu.lead": "Chạm vào món để chúng tôi chuẩn bị sẵn đơn của bạn. Giá đã bao gồm thuế.",
+    "menu.lead": "Thực đơn thuần chay đầy đủ — chạm vào món để thêm vào đơn. Giá đã bao gồm thuế.",
     "menu.add": "Thêm",
     "menu.added": "đã thêm vào đơn",
 
     "about.eyebrow": "Câu chuyện",
-    "about.title": "Từ gia đình chúng tôi đến bàn ăn của bạn",
+    "about.title": "Vì sao nhà hàng chay lại mang tên The Fisherman",
     "about.p1":
-      "Shisherman bắt đầu năm 2012 khi chú Minh cập thuyền lên bến và mở một quán nướng nhỏ. Ngày nay là nhà hàng hải sản sôi động — nhưng vẫn phục vụ những gì đánh bắt trong ngày.",
+      "Nhiều người thắc mắc vì sao một nhà hàng chay lại mang tên The Fisherman. Gia đình chúng tôi có truyền thống đánh bắt trên vùng biển này — tổ tiên đi biển để nuôi sống gia đình, và cha chúng tôi từng là ngư dân toàn thời gian. Cùng các con, ông mở một nhà hàng hải sản ở An Bàng từ rất nhiều năm trước, khi đây còn là làng biển yên bình.",
     "about.p2":
-      "Ngồi xuống, bóc cua và ngắm thuyền qua lại — đó là cách của Shisherman.",
+      "Rồi thời gian thay đổi. Đại dương chịu cảnh đánh bắt quá mức và nước đầy rác nhựa; ăn hải sản không còn lành mạnh hay bền vững. Vì vậy cả gia đình quyết định — đổi thực đơn và tạo nên nhà hàng chay đầu tiên ven biển An Bàng.",
+    "about.p3":
+      "Gần một thập kỷ sau, chúng tôi nấu nông sản địa phương tươi ngon trong vẻ đẹp và sự yên bình của khu vườn — món ăn thể hiện lòng tôn trọng và yêu thương động vật cùng thiên nhiên.",
+    "about.p4":
+      "Để tưởng nhớ tổ tiên, chúng tôi giữ tên The Fisherman — nhưng thích nghĩ mình là 'ngư dân tốt', quan tâm đến sự an lành của mọi sinh vật. Hy vọng bạn thưởng thức món ăn được chuẩn bị và phục vụ bằng cả tấm lòng.",
     "about.cta": "Đặt bàn ngay",
 
     "gallery.eyebrow": "Bên trong quán",
     "gallery.title": "Hình ảnh",
+    "gallery.close": "Đóng",
 
     "reviews.eyebrow": "Được du khách yêu mến",
     "reviews.title": "Khách hàng nói gì",
 
     "faq.eyebrow": "Thông tin hữu ích",
     "faq.title": "Câu hỏi thường gặp",
-    "faq.q1": "Quán có món chay và thuần chay không?",
-    "faq.a1": "Có. Chúng tôi có khu món chay riêng với các món như đậu hũ sốt cà và rau muống xào tỏi, và nhiều món có thể làm thuần chay theo yêu cầu.",
+    "faq.q1": "Tất cả món trên thực đơn có phải chay không?",
+    "faq.a1": "Mọi món chúng tôi phục vụ đều 100% chay — từ Buddha bowl và burger chay đến phở chay, pizza và phô mai chay nhà làm.",
     "faq.q2": "Quán có nhận đặt bàn không?",
     "faq.a2": "Có, bạn có thể đặt bàn miễn phí chỉ trong vài giây bằng biểu mẫu trên trang này. Chúng tôi xác nhận qua WhatsApp trong vài phút.",
     "faq.q3": "Giờ mở cửa của quán là khi nào?",
-    "faq.a3": "Chúng tôi mở cửa hằng ngày từ 11:00 đến 23:00, kể cả cuối tuần và hầu hết các ngày lễ.",
+    "faq.a3": "Chúng tôi mở cửa hằng ngày từ 08:00 đến 21:00.",
     "faq.q4": "Mức giá khoảng bao nhiêu?",
-    "faq.a4": "Hầu hết món chính có giá từ 35.000₫ đến 95.000₫ — hợp lý và phần ăn đầy đặn. Nhận tiền mặt và thẻ phổ biến.",
+    "faq.a4": "Bữa sáng và khai vị từ 50.000₫, hầu hết món chính 80.000–120.000₫, đồ uống từ 15.000₫. Nhận tiền mặt và thẻ phổ biến.",
     "faq.q5": "Quán có bán mang đi không?",
     "faq.a5": "Có. Bạn có thể đặt món trực tuyến từ thực đơn để mang đi, chúng tôi sẽ chuẩn bị tươi mới khi bạn đến.",
     "faq.q6": "Nhân viên có nói tiếng Anh không và quán ở đâu?",
-    "faq.a6": "Có, nhân viên của chúng tôi nói tiếng Anh. Quán ở số 45 Nguyễn Cơ Thạch, Thủ Đức, TP. Hồ Chí Minh, gần lối đi dạo ven sông Sài Gòn.",
+    "faq.a6": "Có, nhân viên nói tiếng Anh. Quán nằm tại Biển An Bàng, Cẩm An, Hội An, Quảng Nam, Việt Nam.",
 
     "reserve.eyebrow": "Lên kế hoạch ghé thăm",
     "reserve.title": "Đặt bàn",
@@ -251,16 +261,16 @@ window.TRANSLATIONS = {
     "form.fillRequired": "Vui lòng nhập họ tên, liên hệ, ngày và giờ.",
 
     "visit.eyebrow": "Tìm chúng tôi",
-    "visit.title": "Ghé thăm Shisherman",
+    "visit.title": "Ghé thăm The Fisherman Garden Vegan Restaurant & Cafe",
     "visit.addressLabel": "Địa chỉ",
     "visit.hoursLabel": "Giờ mở cửa",
-    "visit.hours": "T2–CN · 11:00 – 23:00",
+    "visit.hours": "T2–CN · 08:00 – 21:00",
     "visit.phoneLabel": "Điện thoại",
     "visit.emailLabel": "Email",
     "visit.directions": "Chỉ đường",
     "visit.whatsapp": "Nhắn tin WhatsApp",
 
-    "footer.tagline": "Hải sản tươi bên sông tại TP. Hồ Chí Minh.",
+    "footer.tagline": "Nhà hàng chay ven biển An Bàng, Hội An.",
     "footer.explore": "Khám phá",
     "footer.contact": "Liên hệ",
     "footer.built": "Thực hiện tận tâm cho du khách.",

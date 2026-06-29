@@ -11,30 +11,35 @@
    <link> in index.html to match. See TEMPLATE.md (Theme guide).
    ========================================================= */
 :root {
-  --c-bg: #fcf8f1;
-  --c-surface: #ffffff;
-  --c-surface-alt: #f5efe3;
-  --c-ink: #23201b;
-  --c-muted: #6f685c;
-  --c-line: #e7ddca;
+  /* base — warm kraft paper */
+  --c-bg:          #f4ecdb;
+  --c-surface:     #fffaf0;
+  --c-surface-alt: #e8dcc2;
+  --c-ink:         #2a2b27;
+  --c-muted:       #6c6452;
+  --c-line:        #d8cbb0;
 
-  --c-primary: #c8472a;        /* terracotta red */
-  --c-primary-dark: #a7371f;
-  --c-accent: #1f6f54;         /* lotus-leaf green */
-  --c-gold: #d8a531;
+  /* brand — coastal garden vegan */
+  --c-primary:      #2c7a68;
+  --c-primary-dark: #1e5a4c;
+  --c-accent:       #6f8f3c;
+  --c-gold:         #d8a531;
   --c-whatsapp: #25d366;
   --c-whatsapp-dark: #1da851;
   --c-zalo: #0068ff;
 
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 12px 30px rgba(35, 32, 27, 0.10);
-  --shadow-sm: 0 4px 14px rgba(35, 32, 27, 0.08);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow:    0 12px 30px rgba(42,43,39,0.12);
+  --shadow-sm: 0 4px 14px  rgba(42,43,39,0.10);
   --container: 1140px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-head: "Playfair Display", Georgia, serif;
-  --font-body: "Be Vietnam Pro", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-head: "Caveat", "Segoe Print", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, Segoe UI, sans-serif;
+
+  --about-media: url("../assets/research/fisherman-garden.jpg") center / cover no-repeat;
+  --hero-media: url("../assets/research/all-APNQkAHxfgHnq4-nhmTJB_HO.jpg") center / cover no-repeat;
 }
 
 /* =========================================================
@@ -141,12 +146,13 @@ a { color: inherit; text-decoration: none; }
 .hero__bg {
   position: absolute; inset: 0; z-index: -2;
   background:
-    radial-gradient(120% 120% at 20% 10%, #e0603f 0%, #a7371f 45%, #5d1f12 100%);
+    linear-gradient(180deg, rgba(15, 40, 30, 0.45), rgba(15, 40, 30, 0.72)),
+    var(--hero-media) center / cover no-repeat;
 }
 .hero__bg::after {
   content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(circle at 80% 30%, rgba(216,165,49,0.35), transparent 45%),
-                    radial-gradient(circle at 15% 80%, rgba(31,111,84,0.4), transparent 40%);
+  background-image: radial-gradient(circle at 80% 30%, rgba(216,165,49,0.2), transparent 45%),
+                    radial-gradient(circle at 15% 80%, rgba(44,122,104,0.25), transparent 40%);
 }
 .hero__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35)); }
 .hero__content { padding: clamp(4rem, 12vw, 8rem) 0 clamp(3.5rem, 8vw, 6rem); max-width: 720px; }
@@ -212,10 +218,9 @@ a { color: inherit; text-decoration: none; }
 .about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .about__media {
   aspect-ratio: 4/3; border-radius: var(--radius); box-shadow: var(--shadow);
-  background: linear-gradient(135deg, #f6d365, #e0603f 60%, #a7371f);
-  position: relative; overflow: hidden;
+  background: var(--about-media); position: relative; overflow: hidden;
 }
-.about__media::after { content: "🍲"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; opacity: 0.9; }
+.about__media::after { content: none; }
 .about__text .section__title { text-align: left; }
 .about__text p { color: var(--c-muted); margin: 0.9rem 0; }
 .about__text .btn { margin-top: 0.6rem; }
@@ -228,12 +233,47 @@ a { color: inherit; text-decoration: none; }
 }
 .gallery__item:hover { transform: scale(1.04) rotate(-1deg); }
 
+/* gallery tile as a button */
+.gallery__item--photo {
+  padding: 0; border: 0; background: none; cursor: zoom-in;
+  width: 100%; overflow: hidden;
+}
+.gallery__item--photo:focus-visible {
+  outline: 3px solid var(--c-primary); outline-offset: 2px;
+}
+
+/* ---------- lightbox (click-to-enlarge) ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(20, 18, 15, 0.82);
+  opacity: 0; visibility: hidden; transition: opacity 0.25s var(--ease), visibility 0.25s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__img {
+  max-width: min(96vw, 1100px); max-height: 88vh; width: auto; height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow); background: var(--c-surface);
+}
+.lightbox__close {
+  position: absolute; top: max(1rem, 3vh); right: max(1rem, 3vw);
+  width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer;
+  font-size: 1.3rem; line-height: 1; color: #fff; background: rgba(0,0,0,0.45);
+}
+.lightbox__close:hover { background: rgba(0,0,0,0.65); }
+.lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lightbox { transition: none; } }
+
 /* ---------- reviews ---------- */
 .reviews__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
 .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.5rem; }
 .review__stars { color: var(--c-gold); letter-spacing: 2px; }
 .review__text { margin: 0.6rem 0; font-style: italic; }
 .review__name { font-weight: 600; color: var(--c-muted); }
+.review--link { display: block; color: inherit; transition: transform 0.15s var(--ease), box-shadow 0.2s var(--ease); }
+.review--link:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.review--link:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+.review__source { display: inline-block; margin-top: 0.8rem; font-weight: 600; font-size: 0.85rem; color: var(--c-primary); }
 
 /* ---------- faq ---------- */
 .faq__list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.6rem; }
