@@ -23,6 +23,60 @@
     new: { en: "New", vi: "Mới", cls: "tag--new" },
   };
 
+  /*
+   * Amenity catalog — the template's master list of "good to know" facts an
+   * AI assistant / search engine can match a venue on. A site enables a SUBSET
+   * via SEO_CONFIG.amenities (a list of keys); unknown/absent keys are skipped.
+   * Order of this array = display order. Adding a new amenity later = one row
+   * here, inherited by every template-derived site. Each row carries the emoji
+   * icon, bilingual chip label, and the schema.org amenityFeature name. The
+   * `pets` flag additionally sets the first-class restaurant.petsAllowed.
+   */
+  var AMENITIES_CATALOG = [
+    { key: "familyFriendly",       icon: "👨‍👩‍👧", en: "Family friendly",         vi: "Phù hợp gia đình",      schema: "Family friendly" },
+    { key: "kidsPlayground",       icon: "🛝",   en: "Kids' playground",        vi: "Khu vui chơi trẻ em",   schema: "Children's playground" },
+    { key: "highChairs",           icon: "🪑",   en: "High chairs",             vi: "Ghế ăn cho bé",         schema: "High chairs" },
+    { key: "kidsMenu",             icon: "🍼",   en: "Kids' menu",              vi: "Thực đơn cho trẻ em",   schema: "Kids' menu" },
+    { key: "freeWifi",             icon: "📶",   en: "Free Wi-Fi",              vi: "Wi-Fi miễn phí",        schema: "Free Wi-Fi" },
+    { key: "digitalNomads",        icon: "💻",   en: "Laptop / nomad friendly", vi: "Chào đón dân du mục số", schema: "Good for working on laptop" },
+    { key: "powerOutlets",         icon: "🔌",   en: "Power outlets",           vi: "Ổ cắm điện",            schema: "Power outlets" },
+    { key: "garden",               icon: "🌳",   en: "Spacious garden",         vi: "Khu vườn rộng rãi",     schema: "Outdoor seating" },
+    { key: "airConditioned",       icon: "❄️",   en: "Air-conditioned",         vi: "Máy lạnh",              schema: "Air-conditioned" },
+    { key: "wheelchairAccessible", icon: "♿",   en: "Wheelchair accessible",   vi: "Lối vào cho xe lăn",    schema: "Wheelchair-accessible entrance" },
+    { key: "showers",              icon: "🚿",   en: "Showers for swimmers",    vi: "Phòng tắm cho khách bơi", schema: "Showers" },
+    { key: "carParking",           icon: "🅿️",   en: "Car parking",             vi: "Bãi đậu ô tô",          schema: "Parking available" },
+    { key: "scooterParking",       icon: "🛵",   en: "Scooter parking",         vi: "Chỗ để xe máy",         schema: "Motorbike parking" },
+    { key: "dogsWelcome",          icon: "🐕",   en: "Dogs welcome",            vi: "Chào đón thú cưng",     schema: "Dogs allowed", pets: true },
+  ];
+
+  // Resolve enabled keys to catalog rows, preserving catalog (display) order
+  // and silently dropping any key not present in the catalog.
+  function amenityRows(keys) {
+    if (!keys || !keys.length) return [];
+    var set = {};
+    for (var i = 0; i < keys.length; i++) set[keys[i]] = true;
+    return AMENITIES_CATALOG.filter(function (a) { return set[a.key]; });
+  }
+
+  // HTML string of chips: <span class="amenity">icon label</span>
+  function amenityChips(keys, lang) {
+    return amenityRows(keys).map(function (a) {
+      return '<span class="amenity"><span class="amenity__icon" aria-hidden="true">' +
+        a.icon + '</span>' + pick(a, lang) + "</span>";
+    }).join("");
+  }
+
+  // { features: LocationFeatureSpecification[], petsAllowed: bool } for JSON-LD.
+  function amenitySchema(keys) {
+    var rows = amenityRows(keys);
+    return {
+      features: rows.map(function (a) {
+        return { "@type": "LocationFeatureSpecification", name: a.schema, value: true };
+      }),
+      petsAllowed: rows.some(function (a) { return a.pets; }),
+    };
+  }
+
   function pick(obj, lang) {
     if (!obj) return "";
     return obj[lang] || obj.en || "";
@@ -219,6 +273,11 @@
     if (seo.ogImage) restaurant.image = seo.ogImage;
     if (aggregate) restaurant.aggregateRating = aggregate;
     if (reviewNodes.length) restaurant.review = reviewNodes;
+    if (seo.amenities && seo.amenities.length) {
+      var am = amenitySchema(seo.amenities);
+      if (am.features.length) restaurant.amenityFeature = am.features;
+      if (am.petsAllowed) restaurant.petsAllowed = true;
+    }
 
     var graph = [
       restaurant,
@@ -241,6 +300,9 @@
 
   var api = {
     TAG_LABELS: TAG_LABELS,
+    AMENITIES_CATALOG: AMENITIES_CATALOG,
+    amenityChips: amenityChips,
+    amenitySchema: amenitySchema,
     money: money,
     dishCardHTML: dishCardHTML,
     menuTabHTML: menuTabHTML,

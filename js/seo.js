@@ -27,11 +27,11 @@ window.SEO_CONFIG = {
   // Absolute site URL, no trailing slash. Owner sets this per site.
   // Used for canonical, og:url, JSON-LD url and sitemap. Leave "" to
   // fall back to the current origin at runtime.
-  baseUrl: "https://shisherman.netlify.app",
+  baseUrl: "https://thefishermanhoian.netlify.app",
 
   // Absolute URL to a share/hero image (≥1200×630 ideal). Drives
   // og:image and the Restaurant `image`. Leave "" to skip.
-  ogImage: "https://shisherman.netlify.app/assets/research/fisherman-hero.jpg",
+  ogImage: "https://thefishermanhoian.netlify.app/assets/research/fisherman-hero.jpg",
 
   // Google "$"–"$$$$" style affordability band.
   priceRange: "$",
@@ -53,6 +53,13 @@ window.SEO_CONFIG = {
   // Authoritative external profiles (Google Business, Facebook,
   // Instagram, TripAdvisor, Yelp…). Strongly improves entity trust.
   sameAs: ["https://www.facebook.com/theFishermanAnBang/","https://www.instagram.com/thefisherman_vegan/","https://www.tripadvisor.com/Restaurant_Review-g298082-d13861647-Reviews-The_Fisherman_Vegan_Restaurant-Hoi_An_Quang_Nam_Province.html"],
+
+  // Amenities the assistant can match on ("family-friendly", "Wi-Fi café",
+  // "dog-friendly"…). Keys come from AMENITIES_CATALOG (js/render-core.js);
+  // unknown keys are ignored. Only list what is genuinely TRUE for this venue —
+  // wrong amenity data harms trust and can violate attribute policy. Editable
+  // here or via the admin panel (Settings ▸ SEO & Social ▸ Amenities).
+  amenities: ["familyFriendly","freeWifi","garden","airConditioned","carParking","scooterParking"],
 };
 
 /* ===== LOCKED ENGINE — DO NOT EDIT below this line ===== */
@@ -147,9 +154,19 @@ window.SEO_CONFIG = {
     document.head.appendChild(script);
   }
 
+  /* ---------- visible amenity chip strip (mirrors the baked markers) ---------- */
+  function renderAmenityStrip() {
+    var host = document.getElementById("amenities");
+    if (!host || !window.RenderCore || !window.RenderCore.amenityChips) return;
+    host.innerHTML = window.RenderCore.amenityChips(seo.amenities, lang());
+  }
+  // Exposed so the admin live preview can refresh the strip on toggle.
+  window.renderAmenityStrip = renderAmenityStrip;
+
   function run() {
     try { applyMeta(); } catch (e) { /* non-fatal */ }
     try { injectJsonLd(); } catch (e) { /* non-fatal */ }
+    try { renderAmenityStrip(); } catch (e) { /* non-fatal */ }
   }
 
   // Build after content-loader has merged published content and app.js

@@ -301,6 +301,14 @@ body { padding-top: 52px; }
 }
 .admin-field--bilingual .admin-field { margin-bottom: 0; }
 
+.admin-amenities { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.admin-amenities .admin-amenity {
+  display: flex; align-items: center; gap: 7px; margin: 0;
+  font-size: 13px; font-weight: 500; text-transform: none;
+  letter-spacing: 0; color: #334155; cursor: pointer;
+}
+.admin-amenities .admin-amenity input { width: auto; margin: 0; cursor: pointer; }
+
 .admin-lang-label {
   font-size: 10px;
   font-weight: 700;

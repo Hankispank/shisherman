@@ -88,6 +88,10 @@ window.TRANSLATIONS = {
     "faq.a5": "Yes. You can order online from our menu for pickup, and we'll have it freshly prepared when you arrive.",
     "faq.q6": "Do you have English-speaking staff and where are you located?",
     "faq.a6": "You'll find us at An Bang Beach, Cẩm An, Hội An, Quảng Nam, Vietnam.",
+    "faq.q7": "Is The Fisherman family- and kid-friendly?",
+    "faq.a7": "Yes — we're a family-friendly garden restaurant with high chairs, a kids' menu, and plenty of space for little ones to play while you relax.",
+    "faq.q8": "Do you have parking, Wi-Fi and air-conditioning?",
+    "faq.a8": "Yes. There's parking for cars and scooters, free Wi-Fi, air-conditioned seating, and power outlets — handy if you're working remotely over a coffee.",
 
     "reserve.eyebrow": "Plan your visit",
     "reserve.title": "Book a table",
@@ -239,6 +243,10 @@ window.TRANSLATIONS = {
     "faq.a5": "Có. Bạn có thể đặt món trực tuyến từ thực đơn để mang đi, chúng tôi sẽ chuẩn bị tươi mới khi bạn đến.",
     "faq.q6": "Nhân viên có nói tiếng Anh không và quán ở đâu?",
     "faq.a6": "Có, nhân viên nói tiếng Anh. Quán nằm tại Biển An Bàng, Cẩm An, Hội An, Quảng Nam, Việt Nam.",
+    "faq.q7": "The Fisherman có phù hợp cho gia đình và trẻ em không?",
+    "faq.a7": "Có — chúng tôi là nhà hàng sân vườn thân thiện với gia đình, có ghế ăn cho bé, thực đơn cho trẻ em và không gian rộng rãi để các bé vui chơi trong lúc bạn thư giãn.",
+    "faq.q8": "Quán có chỗ đậu xe, Wi-Fi và máy lạnh không?",
+    "faq.a8": "Có. Quán có chỗ đậu ô tô và xe máy, Wi-Fi miễn phí, khu vực máy lạnh và ổ cắm điện — rất tiện nếu bạn làm việc từ xa bên ly cà phê.",
 
     "reserve.eyebrow": "Lên kế hoạch ghé thăm",
     "reserve.title": "Đặt bàn",

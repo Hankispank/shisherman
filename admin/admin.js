@@ -454,6 +454,47 @@
       if (window.SEO_CONFIG) window.SEO_CONFIG.telephone = v;
     });
 
+    // Amenities — drives the visible chip strip, amenityFeature JSON-LD, and the
+    // llms.txt "Good to know" list. Persisted via draft.seo.amenities (the same
+    // channel as ogImage/sameAs), so it survives publish.
+    var catalog = (window.RenderCore && window.RenderCore.AMENITIES_CATALOG) || [];
+    if (catalog.length) {
+      addDivider(body, "Amenities — what's true about this venue");
+      var enabled = (seoCur.amenities && seoCur.amenities.length ? seoCur.amenities : (liveSeo.amenities || [])).slice();
+      var amWrap = document.createElement("div");
+      amWrap.className = "admin-field admin-amenities";
+      catalog.forEach(function (a) {
+        var id = "amen_" + a.key;
+        var lab = document.createElement("label");
+        lab.className = "admin-amenity";
+        lab.setAttribute("for", id);
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = id;
+        cb.checked = enabled.indexOf(a.key) !== -1;
+        cb.addEventListener("change", function () {
+          var i = enabled.indexOf(a.key);
+          if (cb.checked && i === -1) enabled.push(a.key);
+          else if (!cb.checked && i !== -1) enabled.splice(i, 1);
+          // Persist a copy ordered by the catalog so display order is stable.
+          var next = catalog.filter(function (c) { return enabled.indexOf(c.key) !== -1; })
+            .map(function (c) { return c.key; });
+          enabled = next.slice();
+          setDraftSeo("amenities", next);
+          if (window.SEO_CONFIG) window.SEO_CONFIG.amenities = next;
+          if (window.renderAmenityStrip) window.renderAmenityStrip();
+        });
+        lab.appendChild(cb);
+        lab.appendChild(document.createTextNode(" " + a.icon + " " + (LANG() === "vi" ? a.vi : a.en)));
+        amWrap.appendChild(lab);
+      });
+      body.appendChild(amWrap);
+      var amNote = document.createElement("div");
+      amNote.className = "admin-note admin-note--info";
+      amNote.textContent = "Only tick what is genuinely true — wrong amenity data hurts trust and can violate listing policy.";
+      body.appendChild(amNote);
+    }
+
     var seoNote = document.createElement("div");
     seoNote.className = "admin-note admin-note--info";
     seoNote.textContent = "These power your Google/AI listing. Tip: claim your Google Business Profile and paste its link above.";

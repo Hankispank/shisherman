@@ -168,6 +168,7 @@ export function bakeHtml(indexHtml, shim, opts) {
   const reviewsHTML = (shim.REVIEWS || []).map((r) => RC.reviewCardHTML(r, lang)).join("");
 
   const seo = shim.SEO_CONFIG || {};
+  const amenitiesHTML = RC.amenityChips ? RC.amenityChips(seo.amenities, lang) : "";
   const base = effectiveBase(shim, origin);
   const ogImg = absolutize(ogImageFor(shim), base);
   const seoForLd = ogImg ? Object.assign({}, seo, { ogImage: ogImg }) : seo;
@@ -217,6 +218,7 @@ export function bakeHtml(indexHtml, shim, opts) {
   out = region(out, "MENU_START", "MENU_END", menuHTML);
   out = region(out, "GALLERY_START", "GALLERY_END", galleryHTML);
   out = region(out, "REVIEWS_START", "REVIEWS_END", reviewsHTML);
+  out = region(out, "AMENITIES_START", "AMENITIES_END", amenitiesHTML);
   out = region(out, "SEO_HEAD_START", "SEO_HEAD_END", head);
   // Bake <title> and <meta description> from the i18n meta keys too, so the
   // no-JS title/description match the language and the restaurant.
@@ -277,6 +279,17 @@ export function buildLlms(shim, base) {
     lines.push("## Profiles");
     lines.push("");
     seo.sameAs.forEach((u) => lines.push("- " + u));
+  }
+  if (RC && RC.AMENITIES_CATALOG && seo.amenities && seo.amenities.length) {
+    const set = {};
+    seo.amenities.forEach((k) => { set[k] = true; });
+    const rows = RC.AMENITIES_CATALOG.filter((a) => set[a.key]);
+    if (rows.length) {
+      lines.push("");
+      lines.push("## Good to know");
+      lines.push("");
+      rows.forEach((a) => lines.push("- " + a.en));
+    }
   }
   lines.push("");
   lines.push("## Full menu");
