@@ -77,6 +77,11 @@ generated from them (never hand-edit those).
 - [ ] **Claim the Google Business Profile**, then in **Admin → ⚙ Settings → SEO & Social**
       paste its URL plus TripAdvisor / Yelp / Facebook / Instagram links into **Profiles**,
       and **set a Share image**. (Keep the name/address/phone identical to the site.)
+- [ ] **Confirm & set amenities for this venue:** `js/seo.js` → `SEO_CONFIG.amenities` (or
+      **Admin → ⚙ Settings → SEO & Social → Amenities**) — tick **only** the
+      `AMENITIES_CATALOG` facts that are genuinely true. They drive the Amenities section,
+      `amenityFeature` JSON-LD, and `llms.txt`; the seed list is a placeholder — wrong claims
+      hurt trust and can breach Google attribute policy. Keep any FAQ answer ⊆ enabled amenities.
 - [ ] Rewrite the **About** story (`about.*`) and **FAQ** answers (`faq.*`) with concrete,
       specific details (founding year, signature dishes, exact location). The seed answers are
       Golden-Lotus-specific — replace them; specifics are what AI assistants quote.

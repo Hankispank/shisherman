@@ -33,20 +33,31 @@
    * `pets` flag additionally sets the first-class restaurant.petsAllowed.
    */
   var AMENITIES_CATALOG = [
-    { key: "familyFriendly",       icon: "👨‍👩‍👧", en: "Family friendly",         vi: "Phù hợp gia đình",      schema: "Family friendly" },
-    { key: "kidsPlayground",       icon: "🛝",   en: "Kids' playground",        vi: "Khu vui chơi trẻ em",   schema: "Children's playground" },
-    { key: "highChairs",           icon: "🪑",   en: "High chairs",             vi: "Ghế ăn cho bé",         schema: "High chairs" },
-    { key: "kidsMenu",             icon: "🍼",   en: "Kids' menu",              vi: "Thực đơn cho trẻ em",   schema: "Kids' menu" },
-    { key: "freeWifi",             icon: "📶",   en: "Free Wi-Fi",              vi: "Wi-Fi miễn phí",        schema: "Free Wi-Fi" },
-    { key: "digitalNomads",        icon: "💻",   en: "Laptop / nomad friendly", vi: "Chào đón dân du mục số", schema: "Good for working on laptop" },
-    { key: "powerOutlets",         icon: "🔌",   en: "Power outlets",           vi: "Ổ cắm điện",            schema: "Power outlets" },
-    { key: "garden",               icon: "🌳",   en: "Spacious garden",         vi: "Khu vườn rộng rãi",     schema: "Outdoor seating" },
-    { key: "airConditioned",       icon: "❄️",   en: "Air-conditioned",         vi: "Máy lạnh",              schema: "Air-conditioned" },
-    { key: "wheelchairAccessible", icon: "♿",   en: "Wheelchair accessible",   vi: "Lối vào cho xe lăn",    schema: "Wheelchair-accessible entrance" },
-    { key: "showers",              icon: "🚿",   en: "Showers for swimmers",    vi: "Phòng tắm cho khách bơi", schema: "Showers" },
-    { key: "carParking",           icon: "🅿️",   en: "Car parking",             vi: "Bãi đậu ô tô",          schema: "Parking available" },
-    { key: "scooterParking",       icon: "🛵",   en: "Scooter parking",         vi: "Chỗ để xe máy",         schema: "Motorbike parking" },
-    { key: "dogsWelcome",          icon: "🐕",   en: "Dogs welcome",            vi: "Chào đón thú cưng",     schema: "Dogs allowed", pets: true },
+    { key: "familyFriendly",       group: "families", icon: "👨‍👩‍👧", en: "Family friendly",         vi: "Phù hợp gia đình",      schema: "Family friendly" },
+    { key: "kidsPlayground",       group: "families", icon: "🛝",   en: "Kids' playground",        vi: "Khu vui chơi trẻ em",   schema: "Children's playground" },
+    { key: "highChairs",           group: "families", icon: "🪑",   en: "High chairs",             vi: "Ghế ăn cho bé",         schema: "High chairs" },
+    { key: "kidsMenu",             group: "families", icon: "🍼",   en: "Kids' menu",              vi: "Thực đơn cho trẻ em",   schema: "Kids' menu" },
+    { key: "freeWifi",             group: "work",     icon: "📶",   en: "Free Wi-Fi",              vi: "Wi-Fi miễn phí",        schema: "Free Wi-Fi" },
+    { key: "digitalNomads",        group: "work",     icon: "💻",   en: "Laptop / nomad friendly", vi: "Chào đón dân du mục số", schema: "Good for working on laptop" },
+    { key: "powerOutlets",         group: "work",     icon: "🔌",   en: "Power outlets",           vi: "Ổ cắm điện",            schema: "Power outlets" },
+    { key: "garden",               group: "comfort",  icon: "🌳",   en: "Spacious garden",         vi: "Khu vườn rộng rãi",     schema: "Outdoor seating" },
+    { key: "airConditioned",       group: "comfort",  icon: "❄️",   en: "Air-conditioned",         vi: "Máy lạnh",              schema: "Air-conditioned" },
+    { key: "showers",              group: "comfort",  icon: "🚿",   en: "Showers for swimmers",    vi: "Phòng tắm cho khách bơi", schema: "Showers" },
+    { key: "wheelchairAccessible", group: "access",   icon: "♿",   en: "Wheelchair accessible",   vi: "Lối vào cho xe lăn",    schema: "Wheelchair-accessible entrance" },
+    { key: "carParking",           group: "parking",  icon: "🅿️",   en: "Car parking",             vi: "Bãi đậu ô tô",          schema: "Parking available" },
+    { key: "scooterParking",       group: "parking",  icon: "🛵",   en: "Scooter parking",         vi: "Chỗ để xe máy",         schema: "Motorbike parking" },
+    { key: "dogsWelcome",          group: "pets",     icon: "🐕",   en: "Dogs welcome",            vi: "Chào đón thú cưng",     schema: "Dogs allowed", pets: true },
+  ];
+
+  // Amenity groups (ordered = display order). Bilingual labels live here in the
+  // catalog, consistent with how the amenity labels themselves do — no i18n keys.
+  var AMENITY_GROUPS = [
+    { id: "families", en: "Families",            vi: "Gia đình" },
+    { id: "work",     en: "Work & connectivity", vi: "Làm việc & kết nối" },
+    { id: "comfort",  en: "Comfort & space",     vi: "Tiện nghi & không gian" },
+    { id: "access",   en: "Accessibility",       vi: "Tiếp cận" },
+    { id: "parking",  en: "Getting here",        vi: "Đi lại & đỗ xe" },
+    { id: "pets",     en: "Pets",                vi: "Thú cưng" },
   ];
 
   // Resolve enabled keys to catalog rows, preserving catalog (display) order
@@ -58,11 +69,32 @@
     return AMENITIES_CATALOG.filter(function (a) { return set[a.key]; });
   }
 
-  // HTML string of chips: <span class="amenity">icon label</span>
+  // HTML string of chips: <span class="amenity">icon label</span>.
+  // (Retained for any consumer that still wants a flat strip.)
   function amenityChips(keys, lang) {
     return amenityRows(keys).map(function (a) {
       return '<span class="amenity"><span class="amenity__icon" aria-hidden="true">' +
         a.icon + '</span>' + pick(a, lang) + "</span>";
+    }).join("");
+  }
+
+  // Grouped, available-only amenities section: one .amenity-group per non-empty
+  // group (in AMENITY_GROUPS order), each a headed list of icon+label rows.
+  // Returns "" when nothing is enabled so the caller can hide the section.
+  function amenitySectionHTML(keys, lang) {
+    var rows = amenityRows(keys);
+    if (!rows.length) return "";
+    return AMENITY_GROUPS.map(function (g) {
+      var inGroup = rows.filter(function (a) { return a.group === g.id; });
+      if (!inGroup.length) return "";
+      var items = inGroup.map(function (a) {
+        return '<li class="amenity"><span class="amenity__icon" aria-hidden="true">' +
+          a.icon + '</span>' + pick(a, lang) + "</li>";
+      }).join("");
+      return '<div class="amenity-group">' +
+        '<h3 class="amenity-group__title">' + pick(g, lang) + "</h3>" +
+        '<ul class="amenity-grid" role="list">' + items + "</ul>" +
+        "</div>";
     }).join("");
   }
 
@@ -301,7 +333,9 @@
   var api = {
     TAG_LABELS: TAG_LABELS,
     AMENITIES_CATALOG: AMENITIES_CATALOG,
+    AMENITY_GROUPS: AMENITY_GROUPS,
     amenityChips: amenityChips,
+    amenitySectionHTML: amenitySectionHTML,
     amenitySchema: amenitySchema,
     money: money,
     dishCardHTML: dishCardHTML,

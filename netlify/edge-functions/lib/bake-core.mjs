@@ -168,7 +168,7 @@ export function bakeHtml(indexHtml, shim, opts) {
   const reviewsHTML = (shim.REVIEWS || []).map((r) => RC.reviewCardHTML(r, lang)).join("");
 
   const seo = shim.SEO_CONFIG || {};
-  const amenitiesHTML = RC.amenityChips ? RC.amenityChips(seo.amenities, lang) : "";
+  const amenitiesHTML = RC.amenitySectionHTML ? RC.amenitySectionHTML(seo.amenities, lang) : "";
   const base = effectiveBase(shim, origin);
   const ogImg = absolutize(ogImageFor(shim), base);
   const seoForLd = ogImg ? Object.assign({}, seo, { ogImage: ogImg }) : seo;

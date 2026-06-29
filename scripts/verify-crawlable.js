@@ -19,23 +19,24 @@ const fileIdx = argv.indexOf("--file");
 const FILE_ARG = fileIdx !== -1 ? argv[fileIdx + 1] : null;
 const URL_ARG = (!FILE_ARG && argv[0] && !argv[0].startsWith("--")) ? argv[0] : "http://localhost:8888/";
 
-/* Load the seed menu data (js/data.js + js/config.js) via a window shim,
- * so the expected values come from the single source of truth. */
+/* Load the full seed (config, i18n, data, seo, render-core) via the baker's
+ * shim, so the expected values come from the single source of truth. */
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const { readTextStrict } = require("./lib/safe-read.cjs");
 
-function loadSeed() {
+async function loadSeed() {
+  // Load the FULL seed (config, i18n, data, seo, render-core) through the same
+  // shim the baker uses, so expected menu values AND SEO_CONFIG.amenities +
+  // RenderCore (catalog/groups) all come from the single source of truth.
   const root = path.resolve(__dirname, "..");
-  const shim = { window: {} };
-  shim.window.window = shim.window;
-  const ctx = vm.createContext(shim);
-  for (const f of ["js/config.js", "js/data.js"]) {
-    const code = readTextStrict(path.join(root, f));
-    vm.runInContext("(function(window){" + code + "})(this.window)", ctx);
-  }
-  return shim.window;
+  const { makeShim, evalSeed, assertSeedComplete } = await import("../netlify/edge-functions/lib/bake-core.mjs");
+  const files = ["config", "i18n", "data", "seo", "render-core"];
+  const texts = files.map((f) => ({ name: f, text: readTextStrict(path.join(root, "js", f + ".js")) }));
+  const shim = makeShim();
+  evalSeed(shim, texts);
+  assertSeedComplete(shim);
+  return shim;
 }
 
 function money(n, c, lang) {
@@ -48,7 +49,7 @@ function money(n, c, lang) {
 }
 
 async function main() {
-  const seed = loadSeed();
+  const seed = await loadSeed();
   const items = seed.MENU_ITEMS || [];
   const currency = (seed.SITE_CONFIG || {}).currency || {};
 
@@ -67,6 +68,7 @@ async function main() {
   }
 
   const failures = [];
+  let restaurant = null; // captured from JSON-LD for the amenity checks below
 
   // 1. Every dish: name + price + description present in raw HTML.
   for (const it of items) {
@@ -92,7 +94,7 @@ async function main() {
     if (data) {
       const graph = data["@graph"] || [];
       const menu = graph.find((n) => n["@type"] === "Menu");
-      const restaurant = graph.find((n) => n["@type"] === "Restaurant");
+      restaurant = graph.find((n) => n["@type"] === "Restaurant");
       const ldItemCount = menu ? (menu.hasMenuSection || []).reduce((a, s) => a + (s.hasMenuItem || []).length, 0) : 0;
       if (!menu) failures.push("JSON-LD: no Menu node");
       if (ldItemCount !== items.length) failures.push(`JSON-LD menu item count ${ldItemCount} != live ${items.length}`);
@@ -109,6 +111,30 @@ async function main() {
   if (!canonical || !/^https?:\/\//.test(canonical)) failures.push(`canonical not absolute: ${canonical || "(missing)"}`);
   if (!ogUrl || !/^https?:\/\//.test(ogUrl)) failures.push(`og:url not absolute: ${ogUrl || "(missing)"}`);
 
+  // 4. Amenities: each enabled label + its group title in raw HTML, and the
+  // JSON-LD amenityFeature count + petsAllowed match the enabled list.
+  const RC = seed.RenderCore || {};
+  const enabledKeys = (seed.SEO_CONFIG && seed.SEO_CONFIG.amenities) || [];
+  const catalog = RC.AMENITIES_CATALOG || [];
+  const enabledRows = catalog.filter((a) => enabledKeys.indexOf(a.key) !== -1);
+  if (enabledRows.length) {
+    for (const a of enabledRows) {
+      if (!html.includes(a.en)) failures.push(`amenity label missing from HTML: "${a.en}"`);
+    }
+    for (const g of RC.AMENITY_GROUPS || []) {
+      if (enabledRows.some((a) => a.group === g.id) && !html.includes(g.en)) {
+        failures.push(`amenity group title missing from HTML: "${g.en}"`);
+      }
+    }
+    if (restaurant) {
+      const af = restaurant.amenityFeature || [];
+      if (af.length !== enabledRows.length) failures.push(`JSON-LD amenityFeature count ${af.length} != enabled ${enabledRows.length}`);
+      const dogsEnabled = enabledKeys.indexOf("dogsWelcome") !== -1;
+      if (dogsEnabled && restaurant.petsAllowed !== true) failures.push("JSON-LD petsAllowed should be true (dogsWelcome enabled)");
+      if (!dogsEnabled && restaurant.petsAllowed === true) failures.push("JSON-LD petsAllowed should be absent (dogsWelcome not enabled)");
+    }
+  }
+
   // ---- report ----
   if (failures.length) {
     console.error(`\n❌ verify-crawlable FAILED (${failures.length}) for ${target}\n`);
@@ -119,7 +145,8 @@ async function main() {
   console.log(`\n✅ verify-crawlable PASSED for ${target}`);
   console.log(`   ${items.length} dishes (name + price + description) in raw HTML`);
   console.log(`   1 valid JSON-LD graph with full Menu + aggregateRating`);
-  console.log(`   canonical + og:url absolute\n`);
+  console.log(`   canonical + og:url absolute`);
+  console.log(`   ${enabledRows.length} amenities (labels + group titles in HTML, amenityFeature in JSON-LD)\n`);
 }
 
 main().catch((e) => {

@@ -154,19 +154,21 @@ window.SEO_CONFIG = {
     document.head.appendChild(script);
   }
 
-  /* ---------- visible amenity chip strip (mirrors the baked markers) ---------- */
-  function renderAmenityStrip() {
-    var host = document.getElementById("amenities");
-    if (!host || !window.RenderCore || !window.RenderCore.amenityChips) return;
-    host.innerHTML = window.RenderCore.amenityChips(seo.amenities, lang());
+  /* ---------- grouped amenities section (mirrors the baked markers) ---------- */
+  function renderAmenities() {
+    var host = document.getElementById("amenitiesBody");
+    if (!host || !window.RenderCore || !window.RenderCore.amenitySectionHTML) return;
+    host.innerHTML = window.RenderCore.amenitySectionHTML(seo.amenities || [], lang());
+    var sec = document.getElementById("amenities");
+    if (sec) sec.style.display = host.textContent.trim() ? "" : "none"; // hide if none enabled
   }
-  // Exposed so the admin live preview can refresh the strip on toggle.
-  window.renderAmenityStrip = renderAmenityStrip;
+  // Exposed so the admin live preview can refresh the section on toggle.
+  window.renderAmenities = renderAmenities;
 
   function run() {
     try { applyMeta(); } catch (e) { /* non-fatal */ }
     try { injectJsonLd(); } catch (e) { /* non-fatal */ }
-    try { renderAmenityStrip(); } catch (e) { /* non-fatal */ }
+    try { renderAmenities(); } catch (e) { /* non-fatal */ }
   }
 
   // Build after content-loader has merged published content and app.js

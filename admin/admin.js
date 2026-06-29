@@ -482,7 +482,7 @@
           enabled = next.slice();
           setDraftSeo("amenities", next);
           if (window.SEO_CONFIG) window.SEO_CONFIG.amenities = next;
-          if (window.renderAmenityStrip) window.renderAmenityStrip();
+          if (window.renderAmenities) window.renderAmenities();
         });
         lab.appendChild(cb);
         lab.appendChild(document.createTextNode(" " + a.icon + " " + (LANG() === "vi" ? a.vi : a.en)));

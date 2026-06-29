@@ -55,7 +55,7 @@ Rule of thumb: **content lives in `config.js`, `data.js`, and i18n values; style
 
 ## Block catalog
 
-The 12 fixed blocks, in page order:
+The 13 fixed blocks, in page order:
 
 ### 1. NAV (header)
 - **Purpose:** logo, section links, language toggle, cart button.
@@ -96,6 +96,11 @@ The 12 fixed blocks, in page order:
 - **Purpose:** common questions that map directly to AI assistant sub-queries (dietary, reservations, hours, price, takeaway, location). Backs the `FAQPage` JSON-LD.
 - **Editable:** question/answer text (i18n values: `faq.*`).
 - **Locked:** structure, ID (`#faq`), classes (`faq__q` / `faq__a`), `data-i18n` attributes.
+
+### 6c. AMENITIES
+- **Purpose:** grouped "good to know" facts (family, Wi-Fi, parking, accessibility, pets…) an AI assistant matches on. One source of truth (`SEO_CONFIG.amenities`) drives the visible section **and** the `amenityFeature` JSON-LD **and** the `llms.txt` "Good to know" list.
+- **Editable:** which amenities are true → `SEO_CONFIG.amenities` in [`js/seo.js`](js/seo.js) (keys from `AMENITIES_CATALOG`), or **Admin → ⚙ Settings → SEO & Social → Amenities**. Section title/eyebrow via i18n (`amenities.*`).
+- **Locked:** structure, ID (`#amenities`), bake marker, the catalog/group taxonomy and render engine in [`js/render-core.js`](js/render-core.js).
 
 ### 7. RESERVE
 - **Purpose:** table booking form with Phone/Email contact toggle, WhatsApp/Zalo channel picker, and confirmation panel.
@@ -213,6 +218,7 @@ source columns** — the page `<title>`, `og:*`/`twitter:*` tags, JSON-LD, `robo
 | Page title + social title/description | `js/i18n.js` → `meta.title`, `meta.description` (en + vi) | The restaurant's name + one-line pitch. Drives `<title>`, `og:title/description`, `twitter:*`. |
 | Business facts (NAP, hours, cuisine, price) | `js/seo.js` → `SEO_CONFIG` | `baseUrl` (live domain), `address`, `telephone`, `geo`, `openingHours`, `priceRange`, `servesCuisine`, `acceptedPayments`. |
 | Off-page authority + share image | `js/seo.js` → `SEO_CONFIG.sameAs`, `ogImage` (or **Admin → ⚙ Settings → SEO & Social**) | Google Business / TripAdvisor / Yelp / social URLs; a share image (`og:image`). |
+| Amenities ("good to know") | `js/seo.js` → `SEO_CONFIG.amenities` (or **Admin → ⚙ Settings → SEO & Social → Amenities**) | A subset of the 14 `AMENITIES_CATALOG` keys: `familyFriendly`, `kidsPlayground`, `highChairs`, `kidsMenu`, `freeWifi`, `digitalNomads`, `powerOutlets`, `garden`, `airConditioned`, `showers`, `wheelchairAccessible`, `carParking`, `scooterParking`, `dogsWelcome`. **Only list what is genuinely true** — drives the Amenities section, `amenityFeature` JSON-LD, and `llms.txt`. |
 | Entity story | `js/i18n.js` → `about.*` (en + vi) | Founding year, founder, neighborhood, signature dishes — concrete specifics. |
 | Q&A for AI sub-queries | `js/i18n.js` → `faq.*` (en + vi) | Real answers (dietary, reservations, hours, price, location) — the seed answers are Golden-Lotus-specific, **rewrite them**. |
 | Visible address/phone (must match NAP) | `index.html` Visit block + footer | Keep identical to `SEO_CONFIG.address`/`telephone`. |

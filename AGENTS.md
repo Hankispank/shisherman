@@ -16,7 +16,8 @@ AI assistant working in this repo. Read [`TEMPLATE.md`](TEMPLATE.md) before maki
   `meta.title` / `meta.description` (these drive the page title + all social tags), the
   `about.*` story, and the `faq.*` questions/answers.
 - `js/seo.js` — the `window.SEO_CONFIG` **values** only (baseUrl, geo, address, telephone,
-  priceRange, servesCuisine, openingHours, sameAs, ogImage). The engine below them is locked.
+  priceRange, servesCuisine, openingHours, sameAs, ogImage, `amenities` — a subset of the
+  `AMENITIES_CATALOG` keys, only those genuinely true). The engine below them is locked.
 - `css/styles.css` — the `:root` theme tokens only (colors, radii, fonts).
 - `index.html` — visible text, image `src`, and map/link `href` only.
 - Image / asset files.
